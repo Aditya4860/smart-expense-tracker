@@ -60,7 +60,7 @@ const IncomeSummary = memo(function IncomeSummary() {
       icon:     ICONS.count,
       iconBg:   'bg-primary-500/15',
       iconText: 'text-primary-400',
-      valueCls: 'text-white',
+      valueCls: 'text-fg',
     },
     {
       id:       'is-largest',

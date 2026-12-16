@@ -106,19 +106,19 @@ export default function ProfileModal({ isOpen, onClose }) {
       {/* Card */}
       <div
         ref={modalRef}
-        className="relative w-full max-w-md bg-[#0d0f14] border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-scale-in"
+        className="relative w-full max-w-md bg-surface-800 border border-fg/10 rounded-3xl shadow-2xl overflow-hidden animate-scale-in"
       >
         {/* Header bar with avatar */}
-        <div className="relative h-28 bg-gradient-to-br from-white/5 to-white/0 border-b border-white/8 flex items-end px-8 pb-0">
+        <div className="relative h-28 bg-gradient-to-br from-white/5 to-white/0 border-b border-fg/8 flex items-end px-8 pb-0">
           {/* Subtle geometric bg */}
           <div className="absolute inset-0 opacity-10 pointer-events-none overflow-hidden">
-            <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full border border-white/20" />
-            <div className="absolute top-4 right-16 w-24 h-24 rounded-full border border-white/10" />
+            <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full border border-fg/20" />
+            <div className="absolute top-4 right-16 w-24 h-24 rounded-full border border-fg/10" />
           </div>
 
           {/* Avatar */}
           <div className="relative -mb-8 flex-shrink-0">
-            <div className="w-16 h-16 rounded-2xl bg-white text-black flex items-center justify-center text-xl font-bold shadow-xl ring-4 ring-[#0d0f14]">
+            <div className="w-16 h-16 rounded-2xl bg-fg text-surface-950 flex items-center justify-center text-xl font-bold shadow-xl ring-4 ring-[#0d0f14]">
               {initials}
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function ProfileModal({ isOpen, onClose }) {
           {/* Close button */}
           <button
             onClick={handleClose}
-            className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
+            className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-slate-400 hover:bg-fg/10 hover:text-fg transition-colors"
             aria-label="Close profile"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
@@ -140,9 +140,9 @@ export default function ProfileModal({ isOpen, onClose }) {
 
           {/* Name + role */}
           <div>
-            <h2 className="text-xl font-bold text-white">{displayName}</h2>
+            <h2 className="text-xl font-bold text-fg">{displayName}</h2>
             <div className="flex items-center gap-2 mt-1">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/8 border border-white/10 text-xs text-slate-300 font-medium capitalize">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-fg/8 border border-fg/10 text-xs text-slate-300 font-medium capitalize">
                 {user?.role || 'user'}
               </span>
               {user?.is_active && (
@@ -186,17 +186,17 @@ export default function ProfileModal({ isOpen, onClose }) {
                   value={form.full_name}
                   onChange={handleChange}
                   placeholder="Your full name"
-                  className="w-full bg-white/5 border border-white/12 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-white/30 transition-colors"
+                  className="w-full bg-fg/5 border border-fg/12 rounded-xl px-4 py-2.5 text-sm text-fg placeholder:text-slate-600 focus:outline-none focus:border-fg/30 transition-colors"
                 />
               ) : (
-                <p className="text-sm text-white font-medium px-4 py-2.5 bg-white/3 rounded-xl border border-white/5">{displayName}</p>
+                <p className="text-sm text-fg font-medium px-4 py-2.5 bg-fg/3 rounded-xl border border-fg/5">{displayName}</p>
               )}
             </div>
 
             {/* Email */}
             <div>
               <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Email Address</label>
-              <p className="text-sm text-slate-300 px-4 py-2.5 bg-white/3 rounded-xl border border-white/5 flex items-center gap-2">
+              <p className="text-sm text-slate-300 px-4 py-2.5 bg-fg/3 rounded-xl border border-fg/5 flex items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-slate-500 flex-shrink-0">
                   <path d="M3 4a2 2 0 0 0-2 2v1.161l8.441 4.221a1.25 1.25 0 0 0 1.118 0L19 7.162V6a2 2 0 0 0-2-2H3Z" />
                   <path d="m19 8.839-7.77 3.885a2.75 2.75 0 0 1-2.46 0L1 8.839V14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.839Z" />
@@ -213,21 +213,21 @@ export default function ProfileModal({ isOpen, onClose }) {
                   name="currency_preference"
                   value={form.currency_preference}
                   onChange={handleChange}
-                  className="w-full bg-[#0d0f14] border border-white/12 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors"
+                  className="w-full bg-surface-900 border border-fg/12 rounded-xl px-4 py-2.5 text-sm text-fg focus:outline-none focus:border-fg/30 transition-colors"
                 >
                   {CURRENCIES.map(c => (
                     <option key={c.code} value={c.code}>{c.label}</option>
                   ))}
                 </select>
               ) : (
-                <p className="text-sm text-slate-300 px-4 py-2.5 bg-white/3 rounded-xl border border-white/5">{currency.label}</p>
+                <p className="text-sm text-slate-300 px-4 py-2.5 bg-fg/3 rounded-xl border border-fg/5">{currency.label}</p>
               )}
             </div>
 
             {/* Member since */}
             <div>
               <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Member Since</label>
-              <p className="text-sm text-slate-400 px-4 py-2.5 bg-white/3 rounded-xl border border-white/5">{formatDate(user?.created_at)}</p>
+              <p className="text-sm text-slate-400 px-4 py-2.5 bg-fg/3 rounded-xl border border-fg/5">{formatDate(user?.created_at)}</p>
             </div>
           </div>
 
@@ -237,14 +237,14 @@ export default function ProfileModal({ isOpen, onClose }) {
               <>
                 <button
                   onClick={() => { setEditing(false); setError(''); setForm({ full_name: user?.full_name || user?.name || '', currency_preference: user?.currency_preference || 'USD' }); }}
-                  className="flex-1 py-3 rounded-xl border border-white/12 text-sm font-medium text-slate-300 hover:bg-white/5 transition-colors"
+                  className="flex-1 py-3 rounded-xl border border-fg/12 text-sm font-medium text-slate-300 hover:bg-fg/5 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="flex-1 py-3 rounded-xl bg-white text-black text-sm font-bold hover:bg-slate-100 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+                  className="flex-1 py-3 rounded-xl bg-fg text-surface-950 text-sm font-bold hover:bg-fg/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {saving ? (
                     <>
@@ -260,7 +260,7 @@ export default function ProfileModal({ isOpen, onClose }) {
             ) : (
               <button
                 onClick={() => setEditing(true)}
-                className="flex-1 py-3 rounded-xl bg-white text-black text-sm font-bold hover:bg-slate-100 transition-all hover:scale-[1.01] flex items-center justify-center gap-2"
+                className="flex-1 py-3 rounded-xl bg-fg text-surface-950 text-sm font-bold hover:bg-fg/90 transition-all hover:scale-[1.01] flex items-center justify-center gap-2"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
                   <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />

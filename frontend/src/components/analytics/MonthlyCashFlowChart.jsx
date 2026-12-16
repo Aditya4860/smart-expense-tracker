@@ -26,8 +26,8 @@ const COLORS = {
 function CashFlowTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border border-surface-700/60 bg-[#12141a]/90 backdrop-blur-md p-3 shadow-2xl text-sm">
-      <p className="mb-2 font-semibold text-white">{label}</p>
+    <div className="rounded-xl border border-surface-700/60 bg-surface-900/90 backdrop-blur-md p-3 shadow-2xl text-sm">
+      <p className="mb-2 font-semibold text-fg">{label}</p>
       {payload.map(entry => (
         <div key={entry.dataKey} className="flex items-center gap-2 py-0.5">
           <span className="h-2 w-2 rounded-full flex-shrink-0" style={{ backgroundColor: entry.fill || entry.color, filter: `drop-shadow(0px 0px 4px ${entry.fill || entry.color})` }} />

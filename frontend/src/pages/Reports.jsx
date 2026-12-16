@@ -301,10 +301,10 @@ export default function Reports() {
                 className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium transition-all whitespace-nowrap ${
                   isActive
                     ? 'bg-primary-500 text-white shadow-glow-primary'
-                    : 'border border-surface-700 bg-surface-800 text-slate-400 hover:border-slate-600 hover:text-white'
+                    : 'border border-surface-700 bg-surface-800 text-slate-400 hover:border-slate-600 hover:text-fg'
                 }`}
               >
-                <Icon className={`h-4 w-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                <Icon className={`h-4 w-4 ${isActive ? 'text-fg' : 'text-slate-400'}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -315,7 +315,7 @@ export default function Reports() {
         <motion.div variants={itemVariants}>
         <Card padding="md" className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-2 text-sm text-slate-400">
-            <span className="font-semibold text-white">{activeTabMeta.label} Report</span>
+            <span className="font-semibold text-fg">{activeTabMeta.label} Report</span>
             <span>•</span>
             <span className="text-slate-400 text-xs">{activeTabMeta.subtitle}</span>
           </div>
@@ -329,7 +329,7 @@ export default function Reports() {
                   <select
                     value={selectedMonth}
                     onChange={(e) => setSelectedMonth(Number(e.target.value))}
-                    className="rounded-lg border border-surface-700 bg-surface-900 px-3 py-1.5 text-sm text-white focus:border-primary-500 focus:outline-none"
+                    className="rounded-lg border border-surface-700 bg-surface-900 px-3 py-1.5 text-sm text-fg focus:border-primary-500 focus:outline-none"
                   >
                     {MONTH_NAMES.slice(1).map((name, index) => (
                       <option key={name} value={index + 1}>
@@ -344,7 +344,7 @@ export default function Reports() {
                   <select
                     value={selectedYear}
                     onChange={(e) => setSelectedYear(Number(e.target.value))}
-                    className="rounded-lg border border-surface-700 bg-surface-900 px-3 py-1.5 text-sm text-white focus:border-primary-500 focus:outline-none"
+                    className="rounded-lg border border-surface-700 bg-surface-900 px-3 py-1.5 text-sm text-fg focus:border-primary-500 focus:outline-none"
                   >
                     {yearOptions.map((y) => (
                       <option key={y} value={y}>
@@ -363,7 +363,7 @@ export default function Reports() {
                 <select
                   value={selectedYear}
                   onChange={(e) => setSelectedYear(Number(e.target.value))}
-                  className="rounded-lg border border-surface-700 bg-surface-900 px-3 py-1.5 text-sm text-white focus:border-primary-500 focus:outline-none"
+                  className="rounded-lg border border-surface-700 bg-surface-900 px-3 py-1.5 text-sm text-fg focus:border-primary-500 focus:outline-none"
                 >
                   {yearOptions.map((y) => (
                     <option key={y} value={y}>
@@ -383,7 +383,7 @@ export default function Reports() {
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="rounded-lg border border-surface-700 bg-surface-900 px-2.5 py-1 text-sm text-white focus:border-primary-500 focus:outline-none"
+                    className="rounded-lg border border-surface-700 bg-surface-900 px-2.5 py-1 text-sm text-fg focus:border-primary-500 focus:outline-none"
                   />
                 </div>
 
@@ -393,7 +393,7 @@ export default function Reports() {
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="rounded-lg border border-surface-700 bg-surface-900 px-2.5 py-1 text-sm text-white focus:border-primary-500 focus:outline-none"
+                    className="rounded-lg border border-surface-700 bg-surface-900 px-2.5 py-1 text-sm text-fg focus:border-primary-500 focus:outline-none"
                   />
                 </div>
 
@@ -402,28 +402,28 @@ export default function Reports() {
                   <button
                     type="button"
                     onClick={() => applyPreset('this-month')}
-                    className="rounded-md bg-surface-700/60 px-2 py-1 text-xs font-medium text-slate-300 hover:bg-surface-700 hover:text-white"
+                    className="rounded-md bg-surface-700/60 px-2 py-1 text-xs font-medium text-slate-300 hover:bg-surface-700 hover:text-fg"
                   >
                     This Month
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset('last-month')}
-                    className="rounded-md bg-surface-700/60 px-2 py-1 text-xs font-medium text-slate-300 hover:bg-surface-700 hover:text-white"
+                    className="rounded-md bg-surface-700/60 px-2 py-1 text-xs font-medium text-slate-300 hover:bg-surface-700 hover:text-fg"
                   >
                     Last Month
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset('last-30')}
-                    className="rounded-md bg-surface-700/60 px-2 py-1 text-xs font-medium text-slate-300 hover:bg-surface-700 hover:text-white"
+                    className="rounded-md bg-surface-700/60 px-2 py-1 text-xs font-medium text-slate-300 hover:bg-surface-700 hover:text-fg"
                   >
                     Last 30D
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset('ytd')}
-                    className="rounded-md bg-surface-700/60 px-2 py-1 text-xs font-medium text-slate-300 hover:bg-surface-700 hover:text-white"
+                    className="rounded-md bg-surface-700/60 px-2 py-1 text-xs font-medium text-slate-300 hover:bg-surface-700 hover:text-fg"
                   >
                     YTD
                   </button>
@@ -436,7 +436,7 @@ export default function Reports() {
               onClick={fetchReport}
               disabled={loading}
               title="Refresh Report Data"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-surface-700 bg-surface-800 text-slate-400 hover:border-slate-500 hover:text-white transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-surface-700 bg-surface-800 text-slate-400 hover:border-slate-500 hover:text-fg transition-colors"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin text-primary-400' : ''}`} />
             </button>

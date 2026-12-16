@@ -45,7 +45,7 @@ function AnalyticsInner() {
     >
       {/* Page header */}
       <motion.div variants={itemVariants}>
-        <h1 className="text-2xl font-bold tracking-tight text-white">Analytics</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-fg">Analytics</h1>
         <p className="mt-1 text-sm text-slate-500">
           Insights and trends across your income and expenses.
         </p>

@@ -137,7 +137,7 @@ export default function RecurringForm({
               className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition-all ${
                 type === 'EXPENSE'
                   ? 'bg-danger-500/20 text-danger-400 border border-danger-500/40 shadow-sm shadow-danger-500/10'
-                  : 'text-surface-400 hover:text-white hover:bg-surface-700/50'
+                  : 'text-surface-400 hover:text-fg hover:bg-surface-700/50'
               }`}
             >
               <span>💸</span> Recurring Expense
@@ -148,7 +148,7 @@ export default function RecurringForm({
               className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition-all ${
                 type === 'INCOME'
                   ? 'bg-success-500/20 text-success-400 border border-success-500/40 shadow-sm shadow-success-500/10'
-                  : 'text-surface-400 hover:text-white hover:bg-surface-700/50'
+                  : 'text-surface-400 hover:text-fg hover:bg-surface-700/50'
               }`}
             >
               <span>💰</span> Recurring Income
@@ -295,7 +295,7 @@ export default function RecurringForm({
         {/* Auto Process Toggle */}
         <div className="rounded-xl border border-surface-700 bg-surface-800/80 p-4 flex items-center justify-between gap-4">
           <div className="space-y-0.5">
-            <p className="text-sm font-semibold text-white">Auto-generate Transaction</p>
+            <p className="text-sm font-semibold text-fg">Auto-generate Transaction</p>
             <p className="text-xs text-surface-400 leading-relaxed">
               Automatically create the financial transaction and update budgets, goals, and analytics when due.
             </p>

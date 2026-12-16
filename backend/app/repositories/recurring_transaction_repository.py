@@ -198,10 +198,10 @@ class RecurringTransactionRepository:
                     multiplier = 30.44
                 elif tx.frequency == RecurringFrequency.WEEKLY.value:
                     multiplier = 4.33
-                elif tx.frequency == RecurringFrequency.BIWEEKLY.value:
-                    multiplier = 2.16
                 elif tx.frequency == RecurringFrequency.MONTHLY.value:
                     multiplier = 1.0
+                elif tx.frequency == RecurringFrequency.QUARTERLY.value:
+                    multiplier = 1 / 3.0
                 elif tx.frequency == RecurringFrequency.YEARLY.value:
                     multiplier = 1 / 12.0
                     

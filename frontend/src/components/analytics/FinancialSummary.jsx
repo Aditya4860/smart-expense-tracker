@@ -6,7 +6,7 @@ import Card from '../ui/Card';
 
 // ── Stat item ──────────────────────────────────────────────────────────────
 
-function StatItem({ label, value, valueCls = 'text-white', sub, subCls }) {
+function StatItem({ label, value, valueCls = 'text-fg', sub, subCls }) {
   return (
     <div className="flex flex-col gap-1">
       <p className="text-xs font-medium uppercase tracking-wider text-slate-500">{label}</p>
@@ -72,7 +72,7 @@ const FinancialSummary = memo(function FinancialSummary() {
         <StatItem
           label="Savings"
           value={formatCurrency(Math.max(0, netBalance))}
-          valueCls={netBalance >= 0 ? 'text-white' : 'text-slate-500'}
+          valueCls={netBalance >= 0 ? 'text-fg' : 'text-slate-500'}
         />
         <StatItem
           label="Savings Rate"

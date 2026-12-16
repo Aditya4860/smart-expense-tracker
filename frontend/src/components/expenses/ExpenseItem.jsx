@@ -49,7 +49,7 @@ export default function ExpenseItem({ expense, onEdit }) {
 
       {/* Main info */}
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-white">
+        <p className="truncate text-sm font-medium text-fg">
           {expense.description}
         </p>
         <div className="mt-0.5 flex items-center gap-2 flex-wrap">

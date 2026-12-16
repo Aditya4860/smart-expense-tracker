@@ -143,14 +143,14 @@ const TopNavbar = memo(function TopNavbar({ mobileMenuOpen, onToggleMobileMenu, 
           <button
             type="button"
             onClick={onToggleMobileMenu}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-surface-400 hover:bg-surface-800 hover:text-white lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-surface-400 hover:bg-surface-800 hover:text-fg lg:hidden"
             aria-label="Toggle navigation menu"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5">
               <path fillRule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Zm0 5.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z" clipRule="evenodd" />
             </svg>
           </button>
-          <NavLink to="/dashboard" className="flex items-center justify-center h-10 w-10 rounded-full bg-white text-black transition-transform hover:scale-105">
+          <NavLink to="/dashboard" className="flex items-center justify-center h-10 w-10 rounded-full bg-fg text-surface-950 transition-transform hover:scale-105">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6">
               <path d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
             </svg>
@@ -159,7 +159,7 @@ const TopNavbar = memo(function TopNavbar({ mobileMenuOpen, onToggleMobileMenu, 
 
         {/* Middle: Cyclic Navigation (Desktop) */}
         <div className="hidden lg:flex items-center justify-center flex-1 mx-4">
-          <button onClick={prevSlide} className="h-8 w-8 flex items-center justify-center rounded-full text-white/50 hover:text-white hover:bg-white/10 transition">
+          <button onClick={prevSlide} className="h-8 w-8 flex items-center justify-center rounded-full text-fg/50 hover:text-fg hover:bg-fg/10 transition">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5"><path fillRule="evenodd" d="M11.78 5.22a.75.75 0 0 1 0 1.06L8.06 10l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z" clipRule="evenodd" /></svg>
           </button>
           
@@ -171,8 +171,8 @@ const TopNavbar = memo(function TopNavbar({ mobileMenuOpen, onToggleMobileMenu, 
                 className={({ isActive }) => [
                   'px-4 py-2 text-sm font-medium transition-all duration-300 rounded-full text-center min-w-[90px]',
                   isActive
-                    ? 'bg-white text-black shadow-md'
-                    : 'text-white/70 hover:text-white hover:bg-white/10'
+                    ? 'bg-fg text-surface-950 shadow-md'
+                    : 'text-fg/70 hover:text-fg hover:bg-fg/10'
                 ].join(' ')}
               >
                 {link.label}
@@ -180,7 +180,7 @@ const TopNavbar = memo(function TopNavbar({ mobileMenuOpen, onToggleMobileMenu, 
             ))}
           </nav>
           
-          <button onClick={nextSlide} className="h-8 w-8 flex items-center justify-center rounded-full text-white/50 hover:text-white hover:bg-white/10 transition">
+          <button onClick={nextSlide} className="h-8 w-8 flex items-center justify-center rounded-full text-fg/50 hover:text-fg hover:bg-fg/10 transition">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5"><path fillRule="evenodd" d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" /></svg>
           </button>
         </div>
@@ -192,7 +192,9 @@ const TopNavbar = memo(function TopNavbar({ mobileMenuOpen, onToggleMobileMenu, 
           <button
             type="button"
             onClick={toggleTheme}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white transition-all"
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-fg/70 hover:bg-fg/10 hover:text-fg transition-all"
           >
             {theme === 'dark' ? (
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-[18px] w-[18px]">
@@ -200,7 +202,7 @@ const TopNavbar = memo(function TopNavbar({ mobileMenuOpen, onToggleMobileMenu, 
               </svg>
             ) : (
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-[18px] w-[18px]">
-                <path fillRule="evenodd" d="M7.455 2.004V2a.75.75 0 0 1 .75-.75h3.59a.75.75 0 0 1 .75.75v.004l.327.327a5.25 5.25 0 0 0 1.259.908 6.756 6.756 0 0 0 1.487.525.75.75 0 0 1 .533.91 10.457 10.457 0 0 1-2.915 5.176 10.454 10.454 0 0 1-5.176 2.915.75.75 0 0 1-.91-.533 6.75 6.75 0 0 0-.525-1.487 5.25 5.25 0 0 0-.908-1.259l-.327-.327a.75.75 0 0 1 0-1.06l.327-.327c.365-.365.67-.775.908-1.259.346-.7.545-1.474.525-2.26a.75.75 0 0 1 .75-.75Z" clipRule="evenodd" />
+                <path fillRule="evenodd" d="M7.455 2.004a.75.75 0 0 1 .26.77 7 7 0 0 0 9.958 7.967.75.75 0 0 1 1.067.853A8.5 8.5 0 1 1 6.647 1.921a.75.75 0 0 1 .808.083Z" clipRule="evenodd" />
               </svg>
             )}
           </button>
@@ -209,9 +211,9 @@ const TopNavbar = memo(function TopNavbar({ mobileMenuOpen, onToggleMobileMenu, 
             <button
               type="button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex h-10 px-4 items-center gap-2 rounded-full bg-white text-sm font-medium text-black transition-transform hover:scale-105"
+              className="flex h-10 px-4 items-center gap-2 rounded-full bg-fg text-sm font-medium text-surface-950 transition-transform hover:scale-105"
             >
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-black/10 text-[10px] font-bold">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-950/15 text-[10px] font-bold">
                 {initials}
               </div>
               <span className="max-w-[100px] truncate hidden md:block">{user?.name || user?.email || 'User'}</span>
@@ -275,13 +277,13 @@ const TopNavbar = memo(function TopNavbar({ mobileMenuOpen, onToggleMobileMenu, 
       {/* Mobile Navigation Drawer */}
       <div
         className={[
-          'fixed inset-y-0 left-0 z-50 w-64 transform bg-[#0a0b0f] border-r border-white/8 transition-transform duration-300 lg:hidden',
+          'fixed inset-y-0 left-0 z-50 w-64 transform bg-surface-950 border-r border-fg/8 transition-transform duration-300 lg:hidden',
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         ].join(' ')}
       >
-        <div className="flex h-14 items-center justify-between border-b border-white/8 px-4">
-          <span className="text-sm font-bold tracking-tight text-white">Zenith</span>
-          <button onClick={onCloseMobileMenu} className="text-surface-400 hover:text-white">
+        <div className="flex h-14 items-center justify-between border-b border-fg/8 px-4">
+          <span className="text-sm font-bold tracking-tight text-fg">Zenith</span>
+          <button onClick={onCloseMobileMenu} className="text-surface-400 hover:text-fg">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5">
               <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
             </svg>
@@ -295,7 +297,7 @@ const TopNavbar = memo(function TopNavbar({ mobileMenuOpen, onToggleMobileMenu, 
               onClick={onCloseMobileMenu}
               className={({ isActive }) => [
                 'flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors text-center',
-                isActive ? 'bg-white text-black' : 'text-surface-400 hover:bg-white/10 hover:text-white'
+                isActive ? 'bg-fg text-surface-950' : 'text-surface-400 hover:bg-fg/10 hover:text-fg'
               ].join(' ')}
             >
               {link.label}

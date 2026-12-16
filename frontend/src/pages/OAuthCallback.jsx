@@ -2,8 +2,11 @@ import { useEffect, useState, useRef } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ZenithLogo } from './Landing';
+import { useForceDarkTheme } from '../context/ThemeContext';
 
 export default function OAuthCallback() {
+  // Fixed dark design: keep the dark theme here regardless of the user setting.
+  useForceDarkTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const { oauthLogin } = useAuth();

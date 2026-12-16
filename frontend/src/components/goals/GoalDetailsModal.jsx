@@ -22,7 +22,7 @@ export default function GoalDetailsModal({ isOpen, onClose, goal, onAddMonthly, 
           
           {/* Header Info */}
           <div>
-            <h3 className="text-xl font-bold text-white mb-1">{goal.title}</h3>
+            <h3 className="text-xl font-bold text-fg mb-1">{goal.title}</h3>
             <p className="text-sm text-slate-400 mb-4">{goal.description || 'No description provided.'}</p>
             
             <div className="flex items-center gap-2 mb-4">
@@ -39,7 +39,7 @@ export default function GoalDetailsModal({ isOpen, onClose, goal, onAddMonthly, 
             <div className="grid grid-cols-3 gap-2 rounded-xl bg-surface-700/30 p-4 text-center mt-4 border border-surface-700/50">
               <div>
                 <p className="text-xs text-slate-500">Target</p>
-                <p className="mt-1 text-sm font-bold text-white">{formatCurrency(goal.targetAmount)}</p>
+                <p className="mt-1 text-sm font-bold text-fg">{formatCurrency(goal.targetAmount)}</p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Saved</p>
@@ -55,7 +55,7 @@ export default function GoalDetailsModal({ isOpen, onClose, goal, onAddMonthly, 
           {/* Savings Actions */}
           {pct < 100 && (
             <div className="bg-surface-800 rounded-xl p-4 border border-surface-700/60">
-              <h4 className="text-sm font-semibold text-white mb-3">Add Savings</h4>
+              <h4 className="text-sm font-semibold text-fg mb-3">Add Savings</h4>
               <div className="grid gap-3 sm:grid-cols-2">
                 <Button variant="secondary" onClick={() => onAddMonthly(goal)} className="w-full justify-center" disabled={!goal.monthlyContribution || goal.monthlyContribution <= 0}>
                   Add Monthly ({formatCurrency(goal.monthlyContribution || 0)})
@@ -69,7 +69,7 @@ export default function GoalDetailsModal({ isOpen, onClose, goal, onAddMonthly, 
 
           {/* History */}
           <div>
-            <h4 className="text-sm font-semibold text-white mb-3">Savings History</h4>
+            <h4 className="text-sm font-semibold text-fg mb-3">Savings History</h4>
             {history.length === 0 ? (
               <div className="rounded-xl border border-surface-700/50 p-6 text-center">
                 <p className="text-sm text-slate-500">No savings recorded yet.</p>
@@ -79,7 +79,7 @@ export default function GoalDetailsModal({ isOpen, onClose, goal, onAddMonthly, 
                 {history.map((record) => (
                   <div key={record.id} className="flex items-center justify-between rounded-xl bg-surface-800 p-3 border border-surface-700/50">
                     <div>
-                      <p className="text-sm font-medium text-white">{formatCurrency(record.amount)}</p>
+                      <p className="text-sm font-medium text-fg">{formatCurrency(record.amount)}</p>
                       <p className="text-xs text-slate-400">
                         {formatLocalDate(record.date)} • {record.type === 'monthly' ? 'Monthly Saving' : 'Custom Saving'}
                       </p>

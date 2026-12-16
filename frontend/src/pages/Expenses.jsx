@@ -85,7 +85,7 @@ function ExpensesInner() {
       {/* ── Page header ─────────────────────────────────────────────────── */}
       <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Expenses</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-fg">Expenses</h1>
           <p className="mt-1 text-sm text-slate-500">
             Track, search and manage all your spending and recurring commitments in one place.
           </p>
@@ -99,8 +99,8 @@ function ExpensesInner() {
               onClick={() => handleTabChange('all')}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 activeTab === 'all'
-                  ? 'bg-white text-surface-950 shadow-sm'
-                  : 'text-surface-400 hover:text-white'
+                  ? 'bg-fg text-surface-950 shadow-sm'
+                  : 'text-surface-400 hover:text-fg'
               }`}
             >
               All Expenses
@@ -110,8 +110,8 @@ function ExpensesInner() {
               onClick={() => handleTabChange('recurring')}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 activeTab === 'recurring'
-                  ? 'bg-white text-surface-950 shadow-sm'
-                  : 'text-surface-400 hover:text-white'
+                  ? 'bg-fg text-surface-950 shadow-sm'
+                  : 'text-surface-400 hover:text-fg'
               }`}
             >
               🔄 Recurring Schedules
@@ -152,7 +152,7 @@ function ExpensesInner() {
               label="Transactions"
               value={String(summary.count)}
               sub="All time"
-              valueCls="text-white"
+              valueCls="text-fg"
             />
             <StatCard
               id="stat-largest"
@@ -187,7 +187,7 @@ function ExpensesInner() {
                 {FilterIcon}
                 Filters
                 {activeFilters && (
-                  <span className="ml-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-white/20 text-[10px] font-bold">
+                  <span className="ml-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-fg/20 text-[10px] font-bold">
                     {Object.values(filters).filter(Boolean).length}
                   </span>
                 )}

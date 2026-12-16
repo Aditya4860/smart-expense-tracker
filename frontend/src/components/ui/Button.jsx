@@ -10,8 +10,8 @@ const SIZE_CLASSES = {
 
 const VARIANT_CLASSES = {
   primary:   'bg-primary-500 text-white shadow-glow-primary hover:shadow-glow-primary hover:scale-[1.02] active:scale-[0.98]',
-  secondary: 'border-[1.5px] border-surface-700 bg-surface-800 text-slate-300 hover:border-primary-500/50 hover:bg-surface-700 hover:text-white',
-  ghost:     'text-slate-400 hover:bg-white/5 hover:text-white',
+  secondary: 'border-[1.5px] border-surface-700 bg-surface-800 text-slate-300 hover:border-primary-500/50 hover:bg-surface-700 hover:text-fg',
+  ghost:     'text-slate-400 hover:bg-fg/5 hover:text-fg',
   danger:    'bg-danger-600 text-white hover:shadow-glow-danger hover:scale-[1.02] active:scale-[0.98]',
   success:   'bg-success-600 text-white hover:shadow-glow-success hover:scale-[1.02] active:scale-[0.98]',
 };

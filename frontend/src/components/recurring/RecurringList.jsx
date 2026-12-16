@@ -161,8 +161,8 @@ const RecurringList = memo(function RecurringList({
         <div
           className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-xl backdrop-blur-md animate-fade-in ${
             feedback.isError
-              ? 'border-rose-500/30 bg-rose-500/90 text-white'
-              : 'border-emerald-500/30 bg-emerald-600/90 text-white'
+              ? 'border-rose-500/30 bg-rose-500/90 text-fg'
+              : 'border-emerald-500/30 bg-emerald-600/90 text-fg'
           }`}
         >
           <span>{feedback.isError ? '⚠️' : '✅'}</span>
@@ -177,7 +177,7 @@ const RecurringList = memo(function RecurringList({
             <p className="text-[11px] font-semibold uppercase tracking-wider text-surface-400">
               Active Schedules
             </p>
-            <p className="mt-1 text-2xl font-bold text-white tabular-nums">
+            <p className="mt-1 text-2xl font-bold text-fg tabular-nums">
               {counts.total_active}
             </p>
             <p className="mt-0.5 text-xs text-surface-500">
@@ -217,7 +217,7 @@ const RecurringList = memo(function RecurringList({
               type="button"
               onClick={handleProcessDue}
               disabled={processing}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-surface-700 hover:bg-surface-600 px-3 py-1.5 text-xs font-semibold text-white transition-all disabled:opacity-50"
+              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-surface-700 hover:bg-surface-600 px-3 py-1.5 text-xs font-semibold text-fg transition-all disabled:opacity-50"
             >
               <span className={processing ? 'animate-spin' : ''}>🔄</span>
               {processing ? 'Processing...' : 'Run Due Now'}
@@ -267,8 +267,8 @@ const RecurringList = memo(function RecurringList({
                 onClick={() => setActiveFilter(tab.id)}
                 className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
                   activeFilter === tab.id
-                    ? 'bg-white text-surface-950 shadow-sm'
-                    : 'text-surface-400 hover:text-white'
+                    ? 'bg-fg text-surface-950 shadow-sm'
+                    : 'text-surface-400 hover:text-fg'
                 }`}
               >
                 {tab.label}
@@ -305,7 +305,7 @@ const RecurringList = memo(function RecurringList({
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-800 text-2xl text-surface-400 mb-3 shadow-inner">
             🔄
           </div>
-          <h3 className="text-base font-bold text-white">No Recurring Schedules Found</h3>
+          <h3 className="text-base font-bold text-fg">No Recurring Schedules Found</h3>
           <p className="mt-1 text-xs text-surface-400 max-w-sm">
             {searchQuery
               ? 'No schedules match your search query.'

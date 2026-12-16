@@ -146,7 +146,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="relative flex h-8 w-8 items-center justify-center rounded-[8px] text-surface-400 hover:bg-surface-800 hover:text-white transition-all focus:outline-none"
+        className="relative flex h-8 w-8 items-center justify-center rounded-[8px] text-surface-400 hover:bg-surface-800 hover:text-fg transition-all focus:outline-none"
         aria-label="Open notifications"
         aria-expanded={isOpen}
         aria-haspopup="true"
@@ -173,7 +173,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
           {/* Header */}
           <div className="flex items-center justify-between border-b border-surface-700/60 px-4 py-3 bg-surface-900/50">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-white tracking-wide">Notifications</h3>
+              <h3 className="text-sm font-bold text-fg tracking-wide">Notifications</h3>
               {unreadCount > 0 && (
                 <span className="rounded-full bg-brand-500/20 px-2 py-0.5 text-[10px] font-semibold text-brand-400 border border-brand-500/30">
                   {unreadCount} new
@@ -195,7 +195,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
               <button
                 type="button"
                 onClick={seedDemo}
-                className="text-[11px] font-medium text-surface-400 hover:text-white px-2 py-0.5 rounded-md bg-surface-800/60 hover:bg-surface-700 transition-colors"
+                className="text-[11px] font-medium text-surface-400 hover:text-fg px-2 py-0.5 rounded-md bg-surface-800/60 hover:bg-surface-700 transition-colors"
                 title="Populate demo alerts"
               >
                 + Demo Alerts
@@ -219,7 +219,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
                 onClick={() => setActiveFilter(tab.id)}
                 className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-all ${
                   activeFilter === tab.id
-                    ? 'bg-white text-surface-950 shadow-sm'
+                    ? 'bg-fg text-surface-950 shadow-sm'
                     : 'text-surface-400 hover:bg-surface-800 hover:text-surface-200'
                 }`}
               >
@@ -240,7 +240,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-800/80 text-xl text-surface-400 mb-3 shadow-inner">
                   🔔
                 </div>
-                <p className="text-sm font-semibold text-white">All caught up!</p>
+                <p className="text-sm font-semibold text-fg">All caught up!</p>
                 <p className="mt-1 text-xs text-surface-400 max-w-[220px]">
                   {activeFilter === 'UNREAD'
                     ? 'No unread notifications at the moment.'
@@ -291,7 +291,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
                       </div>
 
                       <h4 className={`text-xs font-semibold mt-0.5 leading-snug ${
-                        notification.isRead ? 'text-surface-200' : 'text-white'
+                        notification.isRead ? 'text-surface-200' : 'text-fg'
                       }`}>
                         {notification.title}
                       </h4>
@@ -311,7 +311,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
                             ? markAsUnread(notification.id)
                             : markAsRead(notification.id)
                         }
-                        className="flex h-6 w-6 items-center justify-center rounded-lg text-surface-400 hover:bg-surface-700 hover:text-white transition-colors"
+                        className="flex h-6 w-6 items-center justify-center rounded-lg text-surface-400 hover:bg-surface-700 hover:text-fg transition-colors"
                         title={notification.isRead ? 'Mark as unread' : 'Mark as read'}
                       >
                         {notification.isRead ? (

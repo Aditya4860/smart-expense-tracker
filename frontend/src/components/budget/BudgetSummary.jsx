@@ -59,7 +59,7 @@ const BudgetSummary = memo(function BudgetSummary() {
       icon:     ICONS.wallet,
       iconBg:   'bg-primary-500/15',
       iconText: 'text-primary-400',
-      valueCls: 'text-white',
+      valueCls: 'text-fg',
     },
     {
       id:       'bs-spent',

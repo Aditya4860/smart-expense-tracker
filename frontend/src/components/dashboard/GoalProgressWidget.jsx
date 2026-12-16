@@ -28,7 +28,7 @@ const GoalProgressWidget = memo(function GoalProgressWidget() {
           {topGoals.map(goal => (
             <div key={goal.id} className="flex flex-col gap-1">
               <div className="flex justify-between text-sm">
-                <span className="font-medium text-white truncate mr-2">{goal.title}</span>
+                <span className="font-medium text-fg truncate mr-2">{goal.title}</span>
                 <span className="text-slate-400 whitespace-nowrap">{formatCurrency(Number(goal.currentAmount) || 0)} / {formatCurrency(Number(goal.targetAmount) || 0)}</span>
               </div>
               <GoalProgressBar

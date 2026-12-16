@@ -58,7 +58,7 @@ const ExpenseSummary = memo(function ExpenseSummary() {
       icon:     ICONS.count,
       iconBg:   'bg-primary-500/15',
       iconText: 'text-primary-400',
-      valueCls: 'text-white',
+      valueCls: 'text-fg',
     },
     {
       id:       'es-largest',

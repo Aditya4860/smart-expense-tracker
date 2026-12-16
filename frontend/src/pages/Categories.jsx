@@ -68,7 +68,7 @@ export default function Categories() {
       >
         <motion.div variants={itemVariants} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-white">Categories</h1>
+            <h1 className="text-2xl font-bold text-fg">Categories</h1>
             <p className="text-sm text-slate-400">Manage standard and custom categories for all modules.</p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -132,7 +132,7 @@ export default function Categories() {
                     {filtered.map(cat => (
                       <tr key={cat.id} className="hover:bg-surface-700/20">
                         <td className="px-4 py-3 text-2xl">{cat.icon}</td>
-                        <td className="px-4 py-3 font-medium text-white">{cat.name}</td>
+                        <td className="px-4 py-3 font-medium text-fg">{cat.name}</td>
                         <td className="px-4 py-3">
                           <span className={`px-2 py-1 rounded text-[10px] font-bold tracking-wider ${
                             cat.type === 'INCOME' ? 'bg-success-500/10 text-success-400' : 'bg-danger-500/10 text-danger-400'

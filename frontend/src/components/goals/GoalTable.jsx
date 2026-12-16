@@ -43,12 +43,12 @@ const GoalRow = memo(function GoalRow({ goal, onEdit, onDelete, onClick }) {
     >
       <td className="px-4 py-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-white">{goal.title}</p>
+          <p className="truncate text-sm font-medium text-fg">{goal.title}</p>
           {pct >= 100 && <span className="mt-1 badge badge-success px-1.5 py-0.5 text-[10px]">Completed</span>}
         </div>
       </td>
       <td className="px-4 py-3 text-right">
-        <span className="text-sm font-semibold tabular-nums text-white">
+        <span className="text-sm font-semibold tabular-nums text-fg">
           {formatCurrency(goal.targetAmount)}
         </span>
       </td>
@@ -118,7 +118,7 @@ const GoalTable = memo(function GoalTable({ onEdit, onDelete, onClickRow }) {
             <span className="text-slate-600">No data</span>
           ) : (
             <>
-              <span className="font-semibold text-white">{goals.length}</span>
+              <span className="font-semibold text-fg">{goals.length}</span>
               {' '}
               {goals.length === 1 ? 'goal' : 'goals'}
             </>

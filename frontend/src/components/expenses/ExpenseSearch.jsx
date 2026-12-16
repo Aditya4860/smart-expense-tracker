@@ -55,7 +55,7 @@ const ExpenseSearch = memo(function ExpenseSearch() {
           className={[
             'absolute right-3 top-1/2 -translate-y-1/2',
             'flex h-5 w-5 items-center justify-center rounded-full',
-            'text-slate-500 transition-colors hover:bg-white/10 hover:text-white',
+            'text-slate-500 transition-colors hover:bg-fg/10 hover:text-fg',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
           ].join(' ')}
         >

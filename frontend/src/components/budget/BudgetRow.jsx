@@ -63,14 +63,14 @@ const BudgetRow = memo(function BudgetRow({ budget }) {
               {cat.icon}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-white">{cat.name}</p>
+              <p className="truncate text-sm font-medium text-fg">{cat.name}</p>
             </div>
           </div>
         </td>
 
         {/* Monthly Limit */}
         <td className="px-4 py-3 text-right">
-          <span className="text-sm font-semibold tabular-nums text-white">
+          <span className="text-sm font-semibold tabular-nums text-fg">
             {formatCurrency(budget.monthlyLimit)}
           </span>
         </td>
@@ -148,9 +148,9 @@ const BudgetRow = memo(function BudgetRow({ budget }) {
           itemName="Budget"
         >
           Are you sure you want to delete the{' '}
-          <span className="font-semibold text-white">"{cat.name}"</span>{' '}
+          <span className="font-semibold text-fg">"{cat.name}"</span>{' '}
           budget for{' '}
-          <span className="font-semibold text-white">
+          <span className="font-semibold text-fg">
             {MONTH_NAMES[budget.month]} {budget.year}
           </span>?
           This action <span className="font-semibold text-danger-400">cannot be undone</span>.

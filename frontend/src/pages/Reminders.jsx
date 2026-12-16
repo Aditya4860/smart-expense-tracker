@@ -182,8 +182,8 @@ export default function Reminders() {
           <div
             className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-xl backdrop-blur-md animate-fade-in ${
               feedbackMsg.isError
-                ? 'border-rose-500/30 bg-rose-500/90 text-white'
-                : 'border-emerald-500/30 bg-emerald-600/90 text-white'
+                ? 'border-rose-500/30 bg-rose-500/90 text-fg'
+                : 'border-emerald-500/30 bg-emerald-600/90 text-fg'
             }`}
           >
             <span>{feedbackMsg.isError ? '⚠️' : '✅'}</span>
@@ -194,7 +194,7 @@ export default function Reminders() {
         {/* Top Header & Quick Actions */}
         <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-fg sm:text-3xl">
               Reminders & Due Dates
             </h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -255,7 +255,7 @@ export default function Reminders() {
                 ⏰
               </span>
             </div>
-            <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
+            <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-fg">
               {counts.pending_count}
             </p>
           </div>
@@ -283,7 +283,7 @@ export default function Reminders() {
                 ✅
               </span>
             </div>
-            <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
+            <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-fg">
               {counts.completed_count}
             </p>
           </div>
@@ -297,7 +297,7 @@ export default function Reminders() {
                 📋
               </span>
             </div>
-            <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
+            <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-fg">
               {counts.total_count}
             </p>
           </div>
@@ -312,7 +312,7 @@ export default function Reminders() {
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 viewMode === 'cards'
                   ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-400'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-fg'
               }`}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -326,7 +326,7 @@ export default function Reminders() {
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 viewMode === 'calendar'
                   ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-400'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-fg'
               }`}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -410,7 +410,7 @@ export default function Reminders() {
         ) : (
           <motion.div key="cards" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
             {filteredReminders.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white/50 py-16 text-center dark:border-slate-800 dark:bg-slate-900/30">
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-fg/50 py-16 text-center dark:border-slate-800 dark:bg-slate-900/30">
                 <span className="text-4xl mb-3">🔔</span>
                 <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">
                   No reminders found

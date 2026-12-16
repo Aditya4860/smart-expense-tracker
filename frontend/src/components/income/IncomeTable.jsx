@@ -52,9 +52,9 @@ const IncomeTable = memo(function IncomeTable() {
             <span className="text-slate-600">No data</span>
           ) : (
             <>
-              <span className="font-semibold text-white">{processedIncome.length}</span>
+              <span className="font-semibold text-fg">{processedIncome.length}</span>
               {' of '}
-              <span className="font-semibold text-white">{income.length}</span>
+              <span className="font-semibold text-fg">{income.length}</span>
               {' '}
               {income.length === 1 ? 'record' : 'records'}
             </>

@@ -103,7 +103,7 @@ export default function Modal({
 
         {/* Header */}
         <div className="flex flex-shrink-0 items-center justify-between border-b border-surface-700/60 px-6 py-4">
-          <h2 id={titleId} className="text-base font-semibold text-white">
+          <h2 id={titleId} className="text-base font-semibold text-fg">
             {title}
           </h2>
 
@@ -113,7 +113,7 @@ export default function Modal({
             className={[
               'flex h-8 w-8 items-center justify-center rounded-[8px]',
               'text-surface-400 transition-colors',
-              'hover:bg-surface-800 hover:text-white',
+              'hover:bg-surface-800 hover:text-fg',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
             ].join(' ')}
             aria-label="Close modal"

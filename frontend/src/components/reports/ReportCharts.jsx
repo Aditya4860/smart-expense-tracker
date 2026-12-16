@@ -36,7 +36,7 @@ const PALETTE = [
 const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload || !payload.length) return null;
   return (
-    <div className="rounded-xl border border-surface-700/60 bg-[#12141a]/90 p-3.5 shadow-2xl backdrop-blur-md">
+    <div className="rounded-xl border border-surface-700/60 bg-surface-900/90 p-3.5 shadow-2xl backdrop-blur-md">
       {label && <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</p>}
       <div className="flex flex-col gap-1.5">
         {payload.map((entry, index) => (

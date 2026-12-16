@@ -40,7 +40,7 @@ const GoalCard = memo(function GoalCard({ goal, onEdit, onDelete, onClick }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h3 className="truncate text-base font-semibold text-white">{goal.title}</h3>
+            <h3 className="truncate text-base font-semibold text-fg">{goal.title}</h3>
             {pct >= 100 && (
               <span className="badge badge-success px-1.5 py-0.5 text-[10px]">Completed</span>
             )}
@@ -91,7 +91,7 @@ const GoalCard = memo(function GoalCard({ goal, onEdit, onDelete, onClick }) {
       <div className="grid grid-cols-3 gap-2 rounded-xl bg-surface-700/30 p-3 text-center">
         <div>
           <p className="text-xs text-slate-500">Target</p>
-          <p className="mt-0.5 text-sm font-bold tabular-nums text-white">
+          <p className="mt-0.5 text-sm font-bold tabular-nums text-fg">
             {formatCurrency(goal.targetAmount)}
           </p>
         </div>

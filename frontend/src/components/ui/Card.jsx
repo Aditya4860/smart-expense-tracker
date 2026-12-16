@@ -24,9 +24,9 @@ const Card = memo(function Card({
 }) {
   const base = [
     glass
-      ? 'rounded-[10px] border border-white/10 bg-white/5 backdrop-blur-md'
-      : 'rounded-[10px] border-[1px] border-surface-800 bg-[#0c0e12]',
-    'shadow-card-dark',
+      ? 'rounded-[10px] border border-surface-700 bg-surface-800 backdrop-blur-md dark:border-fg/10 dark:bg-fg/5'
+      : 'rounded-[10px] border-[1px] border-surface-700 bg-surface-800 dark:border-surface-800 dark:bg-[#0c0e12]',
+    'shadow-card dark:shadow-card-dark',
     PADDING[padding] ?? PADDING.md,
     hover
       ? 'transition-all duration-200 hover:border-surface-600 hover:-translate-y-0.5 hover:shadow-float cursor-pointer'

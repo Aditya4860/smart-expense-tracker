@@ -142,7 +142,7 @@ const ExpenseCategoryPieChart = memo(function ExpenseCategoryPieChart() {
         {data.map((entry, i) => (
           <div key={entry.name} className="flex items-center gap-1.5 cursor-pointer" onMouseEnter={() => setActiveIndex(i)}>
             <span className="h-2.5 w-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: entry.fill, filter: activeIndex === i ? `drop-shadow(0 0 6px ${entry.fill})` : 'none' }} />
-            <span className={`text-xs ${activeIndex === i ? 'text-white' : 'text-slate-400'}`}>{entry.name}</span>
+            <span className={`text-xs ${activeIndex === i ? 'text-fg' : 'text-slate-400'}`}>{entry.name}</span>
           </div>
         ))}
       </div>

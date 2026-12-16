@@ -29,7 +29,7 @@ function TransactionRow({ txn }) {
 
       {/* Title + category */}
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-white">{txn.title}</p>
+        <p className="truncate text-sm font-medium text-fg">{txn.title}</p>
         <p className="truncate text-xs text-slate-500">{catMeta.name}</p>
       </div>
 

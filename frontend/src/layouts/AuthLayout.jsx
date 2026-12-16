@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ZenithLogo } from '../pages/Landing';
 import heroBg from '../assets/hero-bg-2.jpg';
 import { API_BASE_URL } from '../services/api/apiClient';
+import { useForceDarkTheme } from '../context/ThemeContext';
 
 /**
  * AuthLayout — premium split-panel layout shared by Login and Register.
@@ -15,6 +16,8 @@ import { API_BASE_URL } from '../services/api/apiClient';
  *   children    — the form fields
  */
 export default function AuthLayout({ title, subtitle, footer, googleLabel, children }) {
+  // Fixed dark design: keep the dark theme here regardless of the user setting.
+  useForceDarkTheme();
   function handleGoogleAuth() {
     window.location.href = `${API_BASE_URL}/oauth/google/login?t=${new Date().getTime()}`;
   }

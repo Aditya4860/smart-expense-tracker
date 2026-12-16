@@ -64,7 +64,7 @@ const ExpenseRow = memo(function ExpenseRow({ expense }) {
               {cat.icon}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-white">{expense.merchant || 'Unknown'}</p>
+              <p className="truncate text-sm font-medium text-fg">{expense.merchant || 'Unknown'}</p>
               <p className="truncate text-xs text-slate-500">{cat.name}</p>
             </div>
           </div>
@@ -127,7 +127,7 @@ const ExpenseRow = memo(function ExpenseRow({ expense }) {
           itemName="Expense"
         >
           Are you sure you want to delete{' '}
-          <span className="font-semibold text-white">"{expense.merchant || 'this expense'}"</span>?
+          <span className="font-semibold text-fg">"{expense.merchant || 'this expense'}"</span>?
           This action <span className="font-semibold text-danger-400">cannot be undone</span>.
         </DeleteConfirmBody>
       </ExpenseModal>

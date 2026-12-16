@@ -50,9 +50,9 @@ const ExpenseTable = memo(function ExpenseTable() {
             <span className="text-slate-600">No data</span>
           ) : (
             <>
-              <span className="font-semibold text-white">{processedExpenses.length}</span>
+              <span className="font-semibold text-fg">{processedExpenses.length}</span>
               {' of '}
-              <span className="font-semibold text-white">{expenses.length}</span>
+              <span className="font-semibold text-fg">{expenses.length}</span>
               {' '}
               {expenses.length === 1 ? 'expense' : 'expenses'}
             </>

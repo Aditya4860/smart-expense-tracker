@@ -39,7 +39,7 @@ function formatToday() {
  * @returns {{ label: string, dot: string, badge: string }}
  */
 function healthFromRate(rate, hasData) {
-  if (!hasData) return { label: 'No data yet',      dot: 'bg-slate-400',   badge: 'bg-white/10 text-white/60' };
+  if (!hasData) return { label: 'No data yet',      dot: 'bg-slate-400',   badge: 'bg-fg/10 text-fg/60' };
   if (rate >= 30) return { label: 'Excellent 🏆',   dot: 'bg-emerald-400', badge: 'bg-emerald-400/20 text-emerald-300' };
   if (rate >= 20) return { label: 'Healthy 🎉',     dot: 'bg-green-400',   badge: 'bg-green-400/20 text-green-300'   };
   if (rate >= 10) return { label: 'Fair ⚡',         dot: 'bg-yellow-400',  badge: 'bg-yellow-400/20 text-yellow-300' };
@@ -89,7 +89,7 @@ const WelcomeCard = memo(function WelcomeCard() {
   return (
     <div
       id="welcome-card"
-      className="relative overflow-hidden rounded-[10px] bg-surface-950 p-6 text-white shadow-card-dark border border-surface-700"
+      className="relative overflow-hidden rounded-[10px] bg-surface-950 p-6 text-fg shadow-card-dark border border-surface-700"
     >
       {/* Subtle grid/wireframe background */}
       <div 
@@ -107,20 +107,20 @@ const WelcomeCard = memo(function WelcomeCard() {
       <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Text */}
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-white/60">
+          <p className="text-xs font-medium uppercase tracking-wider text-fg/60">
             {formatToday()}
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
             {getGreeting()}, {displayName} 👋
           </h2>
-          <p className="mt-2 max-w-sm text-sm text-white/70 leading-relaxed">
+          <p className="mt-2 max-w-sm text-sm text-fg/70 leading-relaxed">
             {message}
           </p>
 
           {/* Badges row */}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {/* Financial health */}
-            <span className="text-xs font-medium text-white/60 uppercase tracking-wider">
+            <span className="text-xs font-medium text-fg/60 uppercase tracking-wider">
               Financial Health:
             </span>
             <span

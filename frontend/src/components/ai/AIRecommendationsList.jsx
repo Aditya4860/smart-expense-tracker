@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 
 const TypeStyle = {
     BUDGET: {
-        text: 'text-white',
-        bg: 'bg-white/10',
-        border: 'border-white/20',
-        glow: 'group-hover:border-white/40'
+        text: 'text-fg',
+        bg: 'bg-fg/10',
+        border: 'border-fg/20',
+        glow: 'group-hover:border-fg/40'
     },
     SAVINGS: {
         text: 'text-success-400',
@@ -14,10 +14,10 @@ const TypeStyle = {
         glow: 'group-hover:border-success-500/40'
     },
     SPENDING: {
-        text: 'text-white',
-        bg: 'bg-white/10',
-        border: 'border-white/20',
-        glow: 'group-hover:border-white/40'
+        text: 'text-fg',
+        bg: 'bg-fg/10',
+        border: 'border-fg/20',
+        glow: 'group-hover:border-fg/40'
     },
     GOAL: {
         text: 'text-success-400',
@@ -50,12 +50,12 @@ const RecommendationItem = ({ rec }) => {
                         <span className={`text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-sm border uppercase ${style.text} ${style.bg} ${style.border}`}>
                             {rec.type}
                         </span>
-                        <h4 className="font-bold text-white text-sm tracking-tight">{rec.title}</h4>
+                        <h4 className="font-bold text-fg text-sm tracking-tight">{rec.title}</h4>
                     </div>
                     <p className="text-surface-400 text-sm leading-relaxed group-hover:text-surface-300 transition-colors">{rec.description}</p>
                 </div>
                 <div className="flex flex-col items-center gap-2 mt-1">
-                    <button className={`flex items-center justify-center h-6 w-6 rounded-full bg-surface-800 text-surface-400 group-hover:text-white group-hover:bg-surface-700 transition-all ${expanded ? 'rotate-180' : ''}`}>
+                    <button className={`flex items-center justify-center h-6 w-6 rounded-full bg-surface-800 text-surface-400 group-hover:text-fg group-hover:bg-surface-700 transition-all ${expanded ? 'rotate-180' : ''}`}>
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                             <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
                         </svg>
@@ -104,13 +104,13 @@ const AIRecommendationsList = ({ recommendations, loading }) => {
     return (
         <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3 mb-2 px-1">
-                <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-surface-800 text-white border border-surface-700">
+                <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-surface-800 text-fg border border-surface-700">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                 </div>
                 <div>
-                    <h3 className="font-bold text-sm tracking-widest text-white uppercase">Action Items</h3>
+                    <h3 className="font-bold text-sm tracking-widest text-fg uppercase">Action Items</h3>
                     <p className="text-[10px] text-surface-400 uppercase tracking-wider font-semibold mt-0.5">Personalized Recommendations</p>
                 </div>
             </div>

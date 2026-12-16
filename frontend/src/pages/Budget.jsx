@@ -83,7 +83,7 @@ function BudgetInner() {
       {/* ── Page header ──────────────────────────────────────────────────── */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between animate-fade-in">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Budgets</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-fg">Budgets</h1>
           <p className="mt-1 text-sm text-slate-500">
             Plan monthly spending limits and track your progress in real time.
           </p>
@@ -111,7 +111,7 @@ function BudgetInner() {
             <span className="text-slate-600">No budgets yet</span>
           ) : (
             <>
-              <span className="font-semibold text-white">{budgets.length}</span>
+              <span className="font-semibold text-fg">{budgets.length}</span>
               {' '}
               {budgets.length === 1 ? 'budget' : 'budgets'} configured
             </>
@@ -119,7 +119,7 @@ function BudgetInner() {
         </p>
 
         <div className="flex items-center gap-4">
-          <label className="flex items-center gap-2 cursor-pointer text-sm text-slate-300 hover:text-white transition-colors">
+          <label className="flex items-center gap-2 cursor-pointer text-sm text-slate-300 hover:text-fg transition-colors">
             <input 
               type="checkbox" 
               className="rounded border-surface-600 bg-surface-900 text-primary-500 focus:ring-primary-500 focus:ring-offset-surface-800"
@@ -141,7 +141,7 @@ function BudgetInner() {
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
               viewMode === 'table'
                 ? 'bg-primary-500 text-white shadow'
-                : 'text-slate-400 hover:text-white hover:bg-surface-700',
+                : 'text-slate-400 hover:text-fg hover:bg-surface-700',
             ].join(' ')}
           >
             Table
@@ -157,7 +157,7 @@ function BudgetInner() {
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
               viewMode === 'grid'
                 ? 'bg-primary-500 text-white shadow'
-                : 'text-slate-400 hover:text-white hover:bg-surface-700',
+                : 'text-slate-400 hover:text-fg hover:bg-surface-700',
             ].join(' ')}
           >
             Grid
@@ -192,7 +192,7 @@ function BudgetInner() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
                   </svg>
                 </div>
-                <p className="text-base font-semibold text-white">No budgets yet</p>
+                <p className="text-base font-semibold text-fg">No budgets yet</p>
                 <p className="mt-1 max-w-xs text-sm text-slate-500">
                   Add your first budget using the button above to start planning your spending.
                 </p>
@@ -249,7 +249,7 @@ function BudgetInner() {
           <div className="rounded-xl border border-danger-500/20 bg-danger-500/5 p-4">
             <p className="text-sm text-slate-300">
               Are you sure you want to delete the{' '}
-              <span className="font-semibold text-white">
+              <span className="font-semibold text-fg">
                 "{delBudget ? getCategoryMeta(delBudget.category, 'EXPENSE').name : 'this'}"
               </span>{' '}
               budget? This action{' '}

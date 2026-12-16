@@ -30,7 +30,7 @@ const UpcomingGoalsWidget = memo(function UpcomingGoalsWidget() {
           {upcoming.map(goal => (
             <div key={goal.id} className="flex items-center justify-between rounded-xl bg-surface-700/30 p-3 border border-surface-700/50">
               <div className="min-w-0 pr-2">
-                <p className="text-sm font-medium text-white truncate">{goal.title}</p>
+                <p className="text-sm font-medium text-fg truncate">{goal.title}</p>
                 <p className="text-xs text-slate-400">{formatLocalDate(goal.targetDate)}</p>
               </div>
               <div className="text-right flex-shrink-0">

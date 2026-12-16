@@ -173,7 +173,7 @@ const ReminderCard = memo(function ReminderCard({
               <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider block">
                 Amount
               </span>
-              <span className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <span className="text-sm font-extrabold text-slate-900 dark:text-fg">
                 {formatCurrency(reminder.amount)}
               </span>
             </div>

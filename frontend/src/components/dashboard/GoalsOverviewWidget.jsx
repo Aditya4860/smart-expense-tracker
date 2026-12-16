@@ -35,7 +35,7 @@ const GoalsOverviewWidget = memo(function GoalsOverviewWidget() {
       <div>
         <div className="flex justify-between text-xs mb-1">
           <span className="text-slate-400">Overall Progress</span>
-          <span className="font-medium text-white">{stats.overallProgress}%</span>
+          <span className="font-medium text-fg">{stats.overallProgress}%</span>
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-surface-700">
           <div className="h-full rounded-full bg-primary-500 transition-all duration-500" style={{ width: `${stats.overallProgress}%` }} />

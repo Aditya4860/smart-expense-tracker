@@ -109,7 +109,7 @@ export default function ReminderFormModal({
               </svg>
             </span>
             <div>
-              <h2 className="text-base font-bold text-white">
+              <h2 className="text-base font-bold text-fg">
                 {initialData ? 'Edit Reminder' : 'Create New Reminder'}
               </h2>
               <p className="text-xs text-surface-400">Set scheduled alerts for recurring bills, EMIs, or targets</p>
@@ -117,7 +117,7 @@ export default function ReminderFormModal({
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-2 text-surface-400 hover:bg-surface-800 hover:text-white transition-colors"
+            className="rounded-lg p-2 text-surface-400 hover:bg-surface-800 hover:text-fg transition-colors"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -253,7 +253,7 @@ export default function ReminderFormModal({
           {/* Auto-notify switch */}
           <div className="flex items-center justify-between rounded-xl bg-surface-800/80 border border-surface-700 p-4">
             <div className="flex flex-col space-y-0.5">
-              <span className="text-sm font-semibold text-white">
+              <span className="text-sm font-semibold text-fg">
                 Auto In-App Notification
               </span>
               <span className="text-xs text-surface-400">
@@ -273,7 +273,7 @@ export default function ReminderFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl px-4 py-2.5 text-sm font-medium text-surface-300 hover:bg-surface-800 hover:text-white transition-colors"
+              className="rounded-xl px-4 py-2.5 text-sm font-medium text-surface-300 hover:bg-surface-800 hover:text-fg transition-colors"
             >
               Cancel
             </button>

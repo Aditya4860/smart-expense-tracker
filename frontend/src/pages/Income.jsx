@@ -47,7 +47,7 @@ function IncomeSearch() {
           type="button"
           onClick={() => setSearchQuery('')}
           aria-label="Clear search"
-          className="absolute right-3 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          className="absolute right-3 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-fg/10 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
             <path d="M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z" />
@@ -114,7 +114,7 @@ function IncomeInner() {
       {/* Page header */}
       <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Income</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-fg">Income</h1>
           <p className="mt-1 text-sm text-slate-500">
             Track all your income sources, paychecks, and recurring revenue streams.
           </p>
@@ -128,8 +128,8 @@ function IncomeInner() {
               onClick={() => handleTabChange('all')}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 activeTab === 'all'
-                  ? 'bg-white text-surface-950 shadow-sm'
-                  : 'text-surface-400 hover:text-white'
+                  ? 'bg-fg text-surface-950 shadow-sm'
+                  : 'text-surface-400 hover:text-fg'
               }`}
             >
               All Income
@@ -139,8 +139,8 @@ function IncomeInner() {
               onClick={() => handleTabChange('recurring')}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 activeTab === 'recurring'
-                  ? 'bg-white text-surface-950 shadow-sm'
-                  : 'text-surface-400 hover:text-white'
+                  ? 'bg-fg text-surface-950 shadow-sm'
+                  : 'text-surface-400 hover:text-fg'
               }`}
             >
               🔄 Recurring Schedules

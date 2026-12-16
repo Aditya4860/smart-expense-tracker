@@ -79,7 +79,7 @@ export default function Select({ id, name, value, options, onChange, onBlur, err
 
       {isOpen && (
         <ul
-          className="absolute left-0 right-0 z-[100] mt-1.5 max-h-64 w-full overflow-auto rounded-xl border border-surface-600 bg-surface-800 shadow-2xl py-1 text-sm text-white focus:outline-none"
+          className="absolute left-0 right-0 z-[100] mt-1.5 max-h-64 w-full overflow-auto rounded-xl border border-surface-600 bg-surface-800 shadow-2xl py-1 text-sm text-fg focus:outline-none"
           role="listbox"
           tabIndex={-1}
         >
@@ -101,7 +101,7 @@ export default function Select({ id, name, value, options, onChange, onBlur, err
                     ? 'border-t border-surface-700/80 mt-1 text-primary-400 font-semibold hover:bg-primary-500/20 hover:text-primary-300 pl-4 sticky bottom-0 bg-surface-800'
                     : isSelected 
                     ? 'bg-primary-500/20 text-primary-400 font-semibold border-l-4 border-primary-500 pl-3' 
-                    : 'text-slate-200 hover:bg-surface-700 hover:text-white pl-4'
+                    : 'text-slate-200 hover:bg-surface-700 hover:text-fg pl-4'
                 ].join(' ')}
               >
                 <span className="truncate flex items-center gap-2">{opt.label}</span>

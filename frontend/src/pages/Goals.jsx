@@ -92,7 +92,7 @@ function GoalsInner() {
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between animate-fade-in">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Savings Goals</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-fg">Savings Goals</h1>
           <p className="mt-1 text-sm text-slate-500">
             Track and manage your financial targets.
           </p>
@@ -111,7 +111,7 @@ function GoalsInner() {
           {goals.length === 0 ? (
             <span className="text-slate-600">No goals yet</span>
           ) : (
-            <><span className="font-semibold text-white">{goals.length}</span> {goals.length === 1 ? 'goal' : 'goals'} configured</>
+            <><span className="font-semibold text-fg">{goals.length}</span> {goals.length === 1 ? 'goal' : 'goals'} configured</>
           )}
         </p>
 
@@ -119,14 +119,14 @@ function GoalsInner() {
           <button
             id="goal-view-table" type="button" onClick={() => setViewMode('table')}
             aria-pressed={viewMode === 'table'} aria-label="Table view"
-            className={`flex h-10 px-4 cursor-pointer items-center justify-center rounded-lg transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${viewMode === 'table' ? 'bg-primary-500 text-white shadow' : 'text-slate-400 hover:text-white hover:bg-surface-700'}`}
+            className={`flex h-10 px-4 cursor-pointer items-center justify-center rounded-lg transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${viewMode === 'table' ? 'bg-primary-500 text-white shadow' : 'text-slate-400 hover:text-fg hover:bg-surface-700'}`}
           >
             Table
           </button>
           <button
             id="goal-view-grid" type="button" onClick={() => setViewMode('grid')}
             aria-pressed={viewMode === 'grid'} aria-label="Grid view"
-            className={`flex h-10 px-4 cursor-pointer items-center justify-center rounded-lg transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${viewMode === 'grid' ? 'bg-primary-500 text-white shadow' : 'text-slate-400 hover:text-white hover:bg-surface-700'}`}
+            className={`flex h-10 px-4 cursor-pointer items-center justify-center rounded-lg transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${viewMode === 'grid' ? 'bg-primary-500 text-white shadow' : 'text-slate-400 hover:text-fg hover:bg-surface-700'}`}
           >
             Grid
           </button>
@@ -195,7 +195,7 @@ function GoalsInner() {
         <div className="space-y-5">
           <div className="rounded-xl border border-danger-500/20 bg-danger-500/5 p-4">
             <p className="text-sm text-slate-300">
-              Are you sure you want to delete the <span className="font-semibold text-white">"{delGoal?.title}"</span> goal? This action <span className="font-semibold text-danger-400">cannot be undone</span>.
+              Are you sure you want to delete the <span className="font-semibold text-fg">"{delGoal?.title}"</span> goal? This action <span className="font-semibold text-danger-400">cannot be undone</span>.
             </p>
           </div>
           <div className="flex items-center justify-end gap-3 border-t border-surface-700/60 pt-4">

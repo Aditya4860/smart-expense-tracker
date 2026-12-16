@@ -37,7 +37,7 @@ const BudgetCard = memo(function BudgetCard({ budget, onEdit, onDelete }) {
             {cat.icon}
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white">{cat.name}</p>
+            <p className="truncate text-sm font-semibold text-fg">{cat.name}</p>
             <p className="text-xs text-slate-500">
               {MONTH_NAMES[budget.month]} {budget.year}
             </p>
@@ -74,7 +74,7 @@ const BudgetCard = memo(function BudgetCard({ budget, onEdit, onDelete }) {
       <div className="grid grid-cols-3 gap-2 rounded-xl bg-surface-700/30 p-3 text-center">
         <div>
           <p className="text-xs text-slate-500">Limit</p>
-          <p className="mt-0.5 text-sm font-bold tabular-nums text-white">
+          <p className="mt-0.5 text-sm font-bold tabular-nums text-fg">
             {formatCurrency(budget.monthlyLimit)}
           </p>
         </div>

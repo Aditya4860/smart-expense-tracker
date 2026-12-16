@@ -53,8 +53,8 @@ const CHART_COLORS = [
 const ChartTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border border-surface-700/60 bg-[#12141a]/90 backdrop-blur-md px-3 py-2 shadow-2xl text-xs">
-      {label && <p className="font-semibold text-white mb-1">{label}</p>}
+    <div className="rounded-xl border border-surface-700/60 bg-surface-900/90 backdrop-blur-md px-3 py-2 shadow-2xl text-xs">
+      {label && <p className="font-semibold text-fg mb-1">{label}</p>}
       {payload.map((entry, i) => (
         <div key={i} className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color, filter: `drop-shadow(0px 0px 4px ${entry.color})` }} />
@@ -228,7 +228,7 @@ const IncomeExpenseDonut = memo(function IncomeExpenseDonut({ analytics }) {
         {data.map((d, i) => (
           <div key={d.name} className="flex items-center gap-1.5 cursor-pointer" onMouseEnter={() => setActiveIndex(i)}>
             <span className="h-2 w-2 rounded-full flex-shrink-0" style={{ background: DONUT_COLORS[i], filter: activeIndex === i ? `drop-shadow(0 0 6px ${DONUT_COLORS[i]})` : 'none' }} />
-            <span className={activeIndex === i ? 'text-white' : 'text-slate-400'}>{d.name}</span>
+            <span className={activeIndex === i ? 'text-fg' : 'text-slate-400'}>{d.name}</span>
           </div>
         ))}
       </div>
@@ -237,7 +237,7 @@ const IncomeExpenseDonut = memo(function IncomeExpenseDonut({ analytics }) {
 });
 
 // ── Compact stat pill ─────────────────────────────────────────────────────
-const StatPill = ({ label, value, color = 'text-white' }) => (
+const StatPill = ({ label, value, color = 'text-fg' }) => (
   <div className="flex flex-col gap-0.5 rounded-xl bg-surface-elevated px-4 py-3 min-w-0">
     <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-500 truncate">{label}</p>
     <p className={`text-base font-bold tabular-nums ${color} truncate`}>{value}</p>
@@ -257,7 +257,7 @@ const TopSpendingCategory = memo(function TopSpendingCategory({ analytics }) {
           <div className="flex items-center gap-3">
             <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl text-base ${cat.bg} ${cat.color}`}>{cat.icon}</div>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-white truncate">{cat.name}</p>
+              <p className="text-sm font-semibold text-fg truncate">{cat.name}</p>
               <p className="text-xs text-slate-500">{top.count} transactions</p>
             </div>
           </div>
@@ -287,7 +287,7 @@ const HighestIncomeSource = memo(function HighestIncomeSource({ analytics }) {
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-success-500/15 text-lg">💰</div>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-white truncate">{top.source}</p>
+              <p className="text-sm font-semibold text-fg truncate">{top.source}</p>
               <p className="text-xs text-slate-500">{top.count} records</p>
             </div>
           </div>
@@ -326,7 +326,7 @@ const MonthlyNetSavings = memo(function MonthlyNetSavings({ analytics }) {
           </svg>
         </div>
         <div>
-          <p className={`text-xl font-bold tabular-nums ${isPos ? 'text-white' : 'text-danger-400'}`}>
+          <p className={`text-xl font-bold tabular-nums ${isPos ? 'text-fg' : 'text-danger-400'}`}>
             {formatCurrency(Math.abs(netSav))}
           </p>
           <p className="text-xs text-slate-500">{isPos ? 'Saved this month' : 'Over budget'}</p>
@@ -429,7 +429,7 @@ function DashboardInner() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">Cash Flow</p>
-                <p className="text-sm font-semibold text-white mt-0.5">Income vs Expenses — Last 6 Months</p>
+                <p className="text-sm font-semibold text-fg mt-0.5">Income vs Expenses — Last 6 Months</p>
               </div>
               <div className="flex items-center gap-3 text-xs text-slate-500">
                 <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-success-500"/>Income</span>
@@ -442,7 +442,7 @@ function DashboardInner() {
           {/* Income/Expense donut — 1 col */}
           <Card padding="lg" className="flex flex-col gap-2">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">Distribution</p>
-            <p className="text-sm font-semibold text-white mt-0.5">Income · Expenses · Savings</p>
+            <p className="text-sm font-semibold text-fg mt-0.5">Income · Expenses · Savings</p>
             <IncomeExpenseDonut analytics={analytics} />
           </Card>
         </motion.div>
@@ -452,7 +452,7 @@ function DashboardInner() {
           {/* Category bar chart */}
           <Card padding="lg" className="flex flex-col gap-3">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">Spending Breakdown</p>
-            <p className="text-sm font-semibold text-white mt-0.5">Top 6 Categories</p>
+            <p className="text-sm font-semibold text-fg mt-0.5">Top 6 Categories</p>
             <SpendingByCategoryChart analytics={analytics} />
           </Card>
 

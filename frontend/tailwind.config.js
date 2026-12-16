@@ -1,3 +1,28 @@
+import plugin from 'tailwindcss/plugin';
+
+// Light-mode readability fixes. Most components were designed on dark cards and
+// use pale text shades (slate-200/300, accent -300/-400). In light mode those are
+// remapped to darker shades so they stay readable; dark mode is untouched.
+const lightModeContrast = plugin(({ addComponents, theme }) => {
+  const colors = theme('colors');
+  const rules = {
+    '.light .text-slate-100, .light .text-slate-200': { color: colors.slate[800] },
+    '.light .text-slate-300': { color: colors.slate[600] },
+  };
+  const neutral = new Set(['slate', 'gray', 'zinc', 'neutral', 'stone', 'surface']);
+  const overrides = { warning: '#a16207', yellow: colors.yellow?.[700], amber: colors.amber?.[700] };
+  for (const [name, scale] of Object.entries(colors)) {
+    if (!scale || typeof scale !== 'object' || neutral.has(name)) continue;
+    const readable = overrides[name] || scale[700] || scale[600];
+    if (!readable) continue;
+    const shades = name === 'warning' || name === 'yellow' ? ['300', '400', '500'] : ['300', '400'];
+    for (const shade of shades) {
+      if (scale[shade]) rules[`.light .text-${name}-${shade}`] = { color: readable };
+    }
+  }
+  addComponents(rules);
+});
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -56,20 +81,18 @@ export default {
           500: '#3b82f6', // Requested blue
           600: '#2563eb',
         },
-        // Surface colors for the new theme
-        surface: {
-          50:  '#F3F4F6', // Light background
-          100: '#E5E7EB',
-          200: '#D1D5DB',
-          300: '#9CA3AF',
-          400: '#A1A1AA', // Secondary Text
-          500: '#6B7280', // Muted Text
-          600: '#374151',
-          700: '#242B36', // Borders
-          800: '#11151D', // Cards
-          900: '#0E1118', // Secondary Background
-          950: '#07090D', // Background
-        },
+        // Theme-aware surface scale. Values live in CSS variables (RGB channels)
+        // defined in src/styles/index.css and flip between dark and light mode:
+        // 950 = page background, 800 = cards, 700 = borders, 400/500 = secondary text.
+        surface: Object.fromEntries(
+          [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((shade) => [
+            shade,
+            `rgb(var(--surface-${shade}) / <alpha-value>)`,
+          ])
+        ),
+        // Theme-aware foreground: white in dark mode, near-black in light mode.
+        // Use instead of `white` whenever white means "primary text/ink".
+        fg: 'rgb(var(--fg) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -90,7 +113,7 @@ export default {
         'glow-success': '0 0 20px rgba(0, 146, 70, 0.35)',
         'glow-danger':  '0 0 20px rgba(206, 43, 55, 0.35)',
         'card':         '0 4px 24px rgba(0, 0, 0, 0.08)',
-        'card-dark':    '0 4px 24px rgba(0, 0, 0, 0.4)',
+        'card-dark':    'var(--shadow-card-dark)', // theme-aware, see index.css
         'float':        '0 8px 32px rgba(0, 0, 0, 0.12)',
       },
       backgroundImage: {
@@ -152,5 +175,5 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [lightModeContrast],
 };

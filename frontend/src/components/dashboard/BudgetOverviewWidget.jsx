@@ -60,7 +60,7 @@ const BudgetOverviewWidget = memo(function BudgetOverviewWidget() {
         <>
           {/* Total budget */}
           <div>
-            <p className="text-2xl font-bold tabular-nums text-white">
+            <p className="text-2xl font-bold tabular-nums text-fg">
               {formatCurrency(stats.totalLimit)}
             </p>
             <p className="mt-0.5 text-xs text-slate-500">

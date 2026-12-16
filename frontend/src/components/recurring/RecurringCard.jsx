@@ -78,7 +78,7 @@ const RecurringCard = memo(function RecurringCard({
               {cat.icon || (isExpense ? '💸' : '💰')}
             </div>
             <div className="min-w-0">
-              <h3 className="text-sm font-bold text-white truncate" title={item.title}>
+              <h3 className="text-sm font-bold text-fg truncate" title={item.title}>
                 {item.title}
               </h3>
               <p className="text-xs text-surface-400 truncate">
@@ -174,7 +174,7 @@ const RecurringCard = memo(function RecurringCard({
             <button
               type="button"
               onClick={() => onSkip(item.id)}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-surface-400 hover:bg-surface-700 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-surface-400 hover:bg-surface-700 hover:text-fg transition-colors"
               title="Skip next scheduled occurrence"
             >
               ⏭ Skip next
@@ -186,7 +186,7 @@ const RecurringCard = memo(function RecurringCard({
           <button
             type="button"
             onClick={() => onEdit(item)}
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-surface-400 hover:bg-surface-700 hover:text-white transition-colors"
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-surface-400 hover:bg-surface-700 hover:text-fg transition-colors"
             title="Edit schedule"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5">

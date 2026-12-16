@@ -100,7 +100,7 @@ const RecentNotificationsWidget = memo(function RecentNotificationsWidget() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
-                      <p className="text-xs font-semibold text-white truncate">
+                      <p className="text-xs font-semibold text-fg truncate">
                         {n.title}
                       </p>
                       <span className="text-[10px] text-surface-400 flex-shrink-0">

@@ -5,7 +5,8 @@
 /* ============================================================
    DESIGN TOKENS — CSS Custom Properties
    ============================================================ */
-:root {
+:root,
+.force-dark {
   /* Spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -53,6 +54,28 @@
   --text-primary:   #ffffff;
   --text-secondary: #94a3b8;
   --text-muted:     #4b5563;
+
+  /* Tailwind `surface-*` and `fg` colors (RGB channels so /opacity works) */
+  --fg:          255 255 255;
+  --surface-50:  243 244 246;
+  --surface-100: 229 231 235;
+  --surface-200: 209 213 219;
+  --surface-300: 156 163 175;
+  --surface-400: 161 161 170;
+  --surface-500: 107 114 128;
+  --surface-600: 55 65 81;
+  --surface-700: 36 43 54;
+  --surface-800: 17 21 29;
+  --surface-900: 14 17 24;
+  --surface-950: 7 9 13;
+
+  --shadow-card-dark: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Pages with a fixed dark design (landing, auth) opt out of light mode:
+   .force-dark re-declares the dark tokens above (see :root). */
+.force-dark {
+  color-scheme: dark;
 }
 
 /* Light mode overrides — activated when <html class="light"> */
@@ -67,6 +90,22 @@
   --text-primary:   #0f172a;
   --text-secondary: #475569;
   --text-muted:     #94a3b8;
+
+  /* Inverted surface scale: 950 page, 800 cards, 700 borders, 400/500 text */
+  --fg:          15 23 42;
+  --surface-50:  15 23 42;
+  --surface-100: 15 23 42;
+  --surface-200: 30 41 59;
+  --surface-300: 51 65 85;
+  --surface-400: 71 85 105;
+  --surface-500: 100 116 139;
+  --surface-600: 203 213 225;
+  --surface-700: 226 232 240;
+  --surface-800: 255 255 255;
+  --surface-900: 246 248 251;
+  --surface-950: 241 243 248;
+
+  --shadow-card-dark: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.05);
 }
 
 /* ============================================================
@@ -272,7 +311,7 @@
   }
 
   .badge-neutral {
-    @apply badge bg-white/10 text-slate-300;
+    @apply badge bg-fg/10 text-surface-300;
   }
 
   /* Input base */
@@ -303,19 +342,14 @@
 
   /* Select and option dropdown styling */
   select {
-    background-color: var(--tw-colors-surface-900, #0E1118);
-    color: var(--tw-colors-white, #FFFFFF);
+    background-color: rgb(var(--surface-900));
+    color: rgb(var(--fg));
   }
 
   select option {
-    background-color: #0E1118 !important;
-    color: #FFFFFF !important;
+    background-color: rgb(var(--surface-900)) !important;
+    color: rgb(var(--fg)) !important;
     padding: 8px 12px;
-  }
-
-  .light select option {
-    background-color: #FFFFFF !important;
-    color: #111111 !important;
   }
 
   /* Button variants */
@@ -325,30 +359,17 @@
     border: 1px solid transparent;
   }
 
+  /* Primary = inverted ink: white button in dark mode, near-black in light mode */
   .btn-primary {
-    @apply btn bg-white text-surface-950 shadow-sm hover:bg-gray-100 hover:-translate-y-[1px] active:translate-y-0;
-    border-color: #E5E7EB;
-  }
-
-  .light .btn-primary {
-    @apply bg-surface-950 text-white hover:bg-surface-800 border-surface-900;
+    @apply btn bg-fg text-surface-950 border-fg/10 shadow-sm hover:bg-fg/90 hover:-translate-y-[1px] active:translate-y-0;
   }
 
   .btn-secondary {
-    @apply btn bg-surface-900 text-surface-200 hover:border-surface-600 hover:bg-surface-800 hover:text-white hover:-translate-y-[1px] active:translate-y-0;
-    border: 1px solid var(--tw-colors-surface-700, #242B36);
-  }
-
-  .light .btn-secondary {
-    @apply bg-white text-surface-700 hover:bg-gray-50 border-gray-200 hover:border-gray-300;
+    @apply btn bg-surface-900 text-surface-200 border-surface-700 hover:border-surface-600 hover:bg-surface-800 hover:text-fg hover:-translate-y-[1px] active:translate-y-0;
   }
 
   .btn-ghost {
-    @apply btn text-surface-400 hover:bg-surface-800 hover:text-white;
-  }
-
-  .light .btn-ghost {
-    @apply text-surface-500 hover:bg-gray-100 hover:text-surface-900;
+    @apply btn text-surface-400 hover:bg-surface-800 hover:text-fg;
   }
 
   .btn-danger {

@@ -59,7 +59,7 @@ const GoalSummary = memo(function GoalSummary() {
       icon: ICONS.goals,
       iconBg: 'bg-primary-500/15',
       iconText: 'text-primary-400',
-      valueCls: 'text-white',
+      valueCls: 'text-fg',
     },
     {
       id: 'gs-target',
@@ -69,7 +69,7 @@ const GoalSummary = memo(function GoalSummary() {
       icon: ICONS.target,
       iconBg: 'bg-accent-500/15',
       iconText: 'text-accent-400',
-      valueCls: 'text-white',
+      valueCls: 'text-fg',
     },
     {
       id: 'gs-saved',

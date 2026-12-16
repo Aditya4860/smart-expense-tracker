@@ -24,7 +24,7 @@ const StatCard = memo(function StatCard({
   icon,
   iconBg,
   iconText,
-  valueCls = 'text-white',
+  valueCls = 'text-fg',
 }) {
   return (
     <div

@@ -77,7 +77,7 @@ export default function AIChatBox({ isCompact = false }) {
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h2 className="text-lg font-bold tracking-tight text-white uppercase">AI FINANCIAL ASSISTANT</h2>
+                            <h2 className="text-lg font-bold tracking-tight text-fg uppercase">AI FINANCIAL ASSISTANT</h2>
                             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded border border-success-500/30 bg-success-500/10">
                                 <span className="h-1.5 w-1.5 rounded-full bg-success-400 animate-pulse"></span>
                                 <span className="text-[9px] font-bold tracking-widest text-success-400 uppercase">Online</span>
@@ -97,7 +97,7 @@ export default function AIChatBox({ isCompact = false }) {
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                             </svg>
                         </div>
-                        <h3 className="text-white font-medium mb-2 tracking-tight">How can I assist you today?</h3>
+                        <h3 className="text-fg font-medium mb-2 tracking-tight">How can I assist you today?</h3>
                         <p className="text-surface-400 text-sm mb-8 leading-relaxed">I can analyze your financial data and help you track your budget and savings goals.</p>
                         
                         <div className="flex flex-col gap-2 w-full">
@@ -164,7 +164,7 @@ export default function AIChatBox({ isCompact = false }) {
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Ask about your finances..."
                         disabled={loading}
-                        className="w-full bg-surface-900 border border-surface-700 rounded-sm py-3 pl-4 pr-12 text-sm text-white placeholder-surface-500 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 disabled:opacity-50 transition-all shadow-inner group-hover:border-surface-600"
+                        className="w-full bg-surface-900 border border-surface-700 rounded-sm py-3 pl-4 pr-12 text-sm text-fg placeholder-surface-500 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 disabled:opacity-50 transition-all shadow-inner group-hover:border-surface-600"
                     />
                     <button
                         type="submit"

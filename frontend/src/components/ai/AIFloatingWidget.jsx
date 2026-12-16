@@ -49,7 +49,7 @@ export default function AIFloatingWidget() {
                             <span className="h-1.5 w-1.5 rounded-full bg-success-400 animate-pulse"></span>
                             <span className="text-[10px] font-bold tracking-widest text-success-400 uppercase">Online</span>
                         </div>
-                        <span className="text-xs font-bold text-white tracking-widest uppercase">AI Assistant</span>
+                        <span className="text-xs font-bold text-fg tracking-widest uppercase">AI Assistant</span>
                     </div>
                     <div className="flex items-center gap-1">
                         <button 
@@ -57,7 +57,7 @@ export default function AIFloatingWidget() {
                                 setIsOpen(false);
                                 navigate('/ai-assistant');
                             }}
-                            className="p-1.5 rounded text-surface-400 hover:text-white hover:bg-surface-800 transition-colors tooltip-trigger relative"
+                            className="p-1.5 rounded text-surface-400 hover:text-fg hover:bg-surface-800 transition-colors tooltip-trigger relative"
                             title="Open full page"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
@@ -67,7 +67,7 @@ export default function AIFloatingWidget() {
                         </button>
                         <button 
                             onClick={() => setIsOpen(false)}
-                            className="p-1.5 rounded text-surface-400 hover:text-white hover:bg-danger-500/20 hover:text-danger-400 transition-colors tooltip-trigger relative"
+                            className="p-1.5 rounded text-surface-400 hover:text-fg hover:bg-danger-500/20 hover:text-danger-400 transition-colors tooltip-trigger relative"
                             title="Close"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
@@ -88,7 +88,7 @@ export default function AIFloatingWidget() {
                 onClick={() => setIsOpen(!isOpen)}
                 className={`pointer-events-auto group flex items-center justify-center rounded-full shadow-2xl transition-all duration-300 overflow-hidden ${
                     isOpen 
-                        ? 'bg-surface-800 border border-surface-700 text-white w-12 h-12' 
+                        ? 'bg-surface-800 border border-surface-700 text-fg w-12 h-12' 
                         : 'bg-primary-600 border border-primary-500/50 text-white w-auto h-12 px-5 hover:bg-primary-500 hover:scale-105 hover:shadow-[0_0_20px_rgba(var(--color-primary-500),0.4)]'
                 }`}
             >

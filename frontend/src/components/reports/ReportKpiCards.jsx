@@ -73,7 +73,7 @@ const ReportKpiCards = memo(function ReportKpiCards({ reportType, data, loading 
             icon={<Wallet className="h-5 w-5" />}
             iconBg={isPositive ? 'bg-primary-500/10' : 'bg-danger-500/10'}
             iconText={isPositive ? 'text-primary-400' : 'text-danger-400'}
-            valueCls={isPositive ? 'text-white' : 'text-danger-400'}
+            valueCls={isPositive ? 'text-fg' : 'text-danger-400'}
           />
           <StatCard
             id="kpi-monthly-savings"
@@ -122,7 +122,7 @@ const ReportKpiCards = memo(function ReportKpiCards({ reportType, data, loading 
             icon={<Wallet className="h-5 w-5" />}
             iconBg={isPositive ? 'bg-primary-500/10' : 'bg-danger-500/10'}
             iconText={isPositive ? 'text-primary-400' : 'text-danger-400'}
-            valueCls={isPositive ? 'text-white' : 'text-danger-400'}
+            valueCls={isPositive ? 'text-fg' : 'text-danger-400'}
           />
           <StatCard
             id="kpi-yearly-savings"
@@ -159,7 +159,7 @@ const ReportKpiCards = memo(function ReportKpiCards({ reportType, data, loading 
             icon={<Receipt className="h-5 w-5" />}
             iconBg="bg-info-500/10"
             iconText="text-info-400"
-            valueCls="text-white"
+            valueCls="text-fg"
           />
           <StatCard
             id="kpi-expense-average"
@@ -206,7 +206,7 @@ const ReportKpiCards = memo(function ReportKpiCards({ reportType, data, loading 
             icon={<Receipt className="h-5 w-5" />}
             iconBg="bg-info-500/10"
             iconText="text-info-400"
-            valueCls="text-white"
+            valueCls="text-fg"
           />
           <StatCard
             id="kpi-income-average"
@@ -371,7 +371,7 @@ const ReportKpiCards = memo(function ReportKpiCards({ reportType, data, loading 
             icon={<Wallet className="h-5 w-5" />}
             iconBg={isPositive ? 'bg-primary-500/10' : 'bg-danger-500/10'}
             iconText={isPositive ? 'text-primary-400' : 'text-danger-400'}
-            valueCls={isPositive ? 'text-white' : 'text-danger-400'}
+            valueCls={isPositive ? 'text-fg' : 'text-danger-400'}
           />
         </div>
       );

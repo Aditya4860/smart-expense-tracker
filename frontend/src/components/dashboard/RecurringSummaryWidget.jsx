@@ -78,7 +78,7 @@ const RecurringSummaryWidget = memo(function RecurringSummaryWidget({ onAddNew }
               </span>
             </div>
             <div className="flex items-center justify-between mt-1">
-              <p className="text-xs font-semibold text-white truncate max-w-[140px]">
+              <p className="text-xs font-semibold text-fg truncate max-w-[140px]">
                 {nextUpcoming.title}
               </p>
               <span

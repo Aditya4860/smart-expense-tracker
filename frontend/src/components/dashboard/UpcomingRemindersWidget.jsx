@@ -113,7 +113,7 @@ const UpcomingRemindersWidget = memo(function UpcomingRemindersWidget() {
                       {TYPE_ICONS[r.type] || '🔔'}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-white truncate">
+                      <p className="text-xs font-semibold text-fg truncate">
                         {r.title}
                       </p>
                       <p className="text-[10px] text-surface-400">
@@ -139,7 +139,7 @@ const UpcomingRemindersWidget = memo(function UpcomingRemindersWidget() {
 
       <div className="pt-2 border-t border-surface-700/40 flex items-center justify-between text-[11px] text-surface-400">
         <span>Auto-notified on schedule</span>
-        <Link to="/reminders" className="hover:text-white transition-colors">
+        <Link to="/reminders" className="hover:text-fg transition-colors">
           Manage ({reminders.length})
         </Link>
       </div>

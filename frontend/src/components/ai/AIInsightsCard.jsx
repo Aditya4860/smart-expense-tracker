@@ -39,7 +39,7 @@ const AIInsightsCard = ({ insights, loading }) => {
                     </svg>
                 </div>
                 <div>
-                    <h3 className="font-bold text-sm tracking-widest text-white uppercase">Financial Intelligence</h3>
+                    <h3 className="font-bold text-sm tracking-widest text-fg uppercase">Financial Intelligence</h3>
                     <p className="text-[10px] text-surface-400 uppercase tracking-wider font-semibold mt-0.5">Key Insights</p>
                 </div>
             </div>
@@ -56,7 +56,7 @@ const AIInsightsCard = ({ insights, loading }) => {
                             )}
                         </div>
                         <div className="pb-2">
-                            <h4 className="text-xs font-bold text-surface-300 uppercase tracking-wider mb-1.5 group-hover/item:text-white transition-colors">Insight</h4>
+                            <h4 className="text-xs font-bold text-surface-300 uppercase tracking-wider mb-1.5 group-hover/item:text-fg transition-colors">Insight</h4>
                             <p className="text-sm leading-relaxed text-surface-400 group-hover/item:text-surface-200 transition-colors">
                                 {insight}
                             </p>

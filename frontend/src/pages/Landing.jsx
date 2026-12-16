@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import useAuth from '../hooks/useAuth';
 import heroBg from '../assets/hero-bg-2.jpg';
 import { API_BASE_URL } from '../services/api/apiClient';
+import { useForceDarkTheme } from '../context/ThemeContext';
 
 /* ── Scroll-triggered reveal hook ─────────────────────────── */
 function useReveal(threshold = 0.12) {
@@ -100,6 +101,8 @@ const stats = [
 ];
 
 export default function Landing() {
+  // Fixed dark design: keep the dark theme here regardless of the user setting.
+  useForceDarkTheme();
   const { isAuthenticated, loading } = useAuth();
   const [activeNav, setActiveNav] = useState('');
   const [scrolled, setScrolled] = useState(false);

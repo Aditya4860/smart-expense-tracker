@@ -34,11 +34,11 @@ export default function GoalAnalytics() {
 
   return (
     <Card padding="md" className="flex flex-col gap-4">
-      <h3 className="text-base font-semibold text-white">Savings Goals Overview</h3>
+      <h3 className="text-base font-semibold text-fg">Savings Goals Overview</h3>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-surface-800 rounded-xl p-4 border border-surface-700/50">
           <p className="text-xs text-slate-500 mb-1">Total Goals</p>
-          <p className="text-xl font-bold text-white">{stats.total}</p>
+          <p className="text-xl font-bold text-fg">{stats.total}</p>
         </div>
         <div className="bg-surface-800 rounded-xl p-4 border border-surface-700/50">
           <p className="text-xs text-slate-500 mb-1">Completed</p>
@@ -46,7 +46,7 @@ export default function GoalAnalytics() {
         </div>
         <div className="bg-surface-800 rounded-xl p-4 border border-surface-700/50">
           <p className="text-xs text-slate-500 mb-1">Total Saved</p>
-          <p className="text-xl font-bold text-white tabular-nums">{formatCurrency(stats.totalSaved)}</p>
+          <p className="text-xl font-bold text-fg tabular-nums">{formatCurrency(stats.totalSaved)}</p>
         </div>
         <div className="bg-surface-800 rounded-xl p-4 border border-surface-700/50">
           <p className="text-xs text-slate-500 mb-1">Overall Progress</p>

@@ -58,7 +58,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
                   <tbody className="divide-y divide-surface-700/40 text-slate-200">
                     {expenses.map((c, i) => (
                       <tr key={i} className="hover:bg-surface-700/20 transition-colors">
-                        <td className="px-5 py-3.5 font-medium text-white">{c.category_name}</td>
+                        <td className="px-5 py-3.5 font-medium text-fg">{c.category_name}</td>
                         <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-danger-400">
                           {formatCurrency(c.total_amount)}
                         </td>
@@ -81,7 +81,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
                       </tr>
                     ))}
                   </tbody>
-                  <tfoot className="border-t-2 border-surface-700 bg-surface-900/60 text-xs font-bold uppercase text-white">
+                  <tfoot className="border-t-2 border-surface-700 bg-surface-900/60 text-xs font-bold uppercase text-fg">
                     <tr>
                       <td className="px-5 py-3">Total</td>
                       <td className="px-5 py-3 text-right text-danger-400">
@@ -126,7 +126,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
                   <tbody className="divide-y divide-surface-700/40 text-slate-200">
                     {budgets.map((b, i) => (
                       <tr key={i} className="hover:bg-surface-700/20 transition-colors">
-                        <td className="px-5 py-3.5 font-medium text-white">{b.category_name}</td>
+                        <td className="px-5 py-3.5 font-medium text-fg">{b.category_name}</td>
                         <td className="px-5 py-3.5 text-right tabular-nums text-slate-300">
                           {formatCurrency(b.budget_amount)}
                         </td>
@@ -202,7 +202,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
               <tbody className="divide-y divide-surface-700/40 text-slate-200">
                 {breakdown.map((m, i) => (
                   <tr key={i} className="hover:bg-surface-700/20 transition-colors">
-                    <td className="px-5 py-3.5 font-medium text-white">
+                    <td className="px-5 py-3.5 font-medium text-fg">
                       {MONTH_NAMES[m.month] || `Month ${m.month}`}
                     </td>
                     <td className="px-5 py-3.5 text-right tabular-nums text-success-400 font-semibold">
@@ -224,7 +224,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="border-t-2 border-surface-700 bg-surface-900/80 text-xs font-bold uppercase text-white">
+              <tfoot className="border-t-2 border-surface-700 bg-surface-900/80 text-xs font-bold uppercase text-fg">
                 <tr>
                   <td className="px-5 py-3">Yearly Total</td>
                   <td className="px-5 py-3 text-right text-success-400 font-bold">
@@ -293,7 +293,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
                 <tbody className="divide-y divide-surface-700/40 text-slate-200">
                   {byCat.map((c, i) => (
                     <tr key={i} className="hover:bg-surface-700/20 transition-colors">
-                      <td className="px-5 py-3.5 font-medium text-white">{c.category_name}</td>
+                      <td className="px-5 py-3.5 font-medium text-fg">{c.category_name}</td>
                       <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-danger-400">
                         {formatCurrency(c.total_amount)}
                       </td>
@@ -335,7 +335,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
                         <td className="px-5 py-3.5 text-xs text-slate-400 tabular-nums">
                           {formatLocalDate(exp.date)}
                         </td>
-                        <td className="px-5 py-3.5 font-medium text-white">
+                        <td className="px-5 py-3.5 font-medium text-fg">
                           {exp.description || 'N/A'}
                         </td>
                         <td className="px-5 py-3.5 text-slate-400">{exp.category_name || 'Uncategorized'}</td>
@@ -379,7 +379,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
                 <tbody className="divide-y divide-surface-700/40 text-slate-200">
                   {bySrc.map((s, i) => (
                     <tr key={i} className="hover:bg-surface-700/20 transition-colors">
-                      <td className="px-5 py-3.5 font-medium text-white">{s.source}</td>
+                      <td className="px-5 py-3.5 font-medium text-fg">{s.source}</td>
                       <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-success-400">
                         {formatCurrency(s.total_amount)}
                       </td>
@@ -420,7 +420,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
                         <td className="px-5 py-3.5 text-xs text-slate-400 tabular-nums">
                           {formatLocalDate(inc.date)}
                         </td>
-                        <td className="px-5 py-3.5 font-medium text-white">
+                        <td className="px-5 py-3.5 font-medium text-fg">
                           {inc.description || 'N/A'}
                         </td>
                         <td className="px-5 py-3.5 text-slate-400">{inc.category_name || 'Uncategorized'}</td>
@@ -465,7 +465,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
                 <tbody className="divide-y divide-surface-700/40 text-slate-200">
                   {budgets.map((b, i) => (
                     <tr key={i} className="hover:bg-surface-700/20 transition-colors">
-                      <td className="px-5 py-3.5 font-medium text-white">{b.category_name}</td>
+                      <td className="px-5 py-3.5 font-medium text-fg">{b.category_name}</td>
                       <td className="px-5 py-3.5 text-right tabular-nums text-slate-300">
                         {formatCurrency(b.budget_amount)}
                       </td>
@@ -549,7 +549,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
                 <tbody className="divide-y divide-surface-700/40 text-slate-200">
                   {goals.map((g, i) => (
                     <tr key={i} className="hover:bg-surface-700/20 transition-colors">
-                      <td className="px-5 py-3.5 font-medium text-white">{g.name}</td>
+                      <td className="px-5 py-3.5 font-medium text-fg">{g.name}</td>
                       <td className="px-5 py-3.5 text-right tabular-nums text-slate-300">
                         {formatCurrency(g.target_amount)}
                       </td>
@@ -621,7 +621,7 @@ const ReportTable = memo(function ReportTable({ reportType, data, loading }) {
               <tbody className="divide-y divide-surface-700/40 text-slate-200">
                 {breakdown.map((m, i) => (
                   <tr key={i} className="hover:bg-surface-700/20 transition-colors">
-                    <td className="px-5 py-3.5 font-medium text-white">
+                    <td className="px-5 py-3.5 font-medium text-fg">
                       {MONTH_NAMES[m.month] || m.month} {m.year}
                     </td>
                     <td className="px-5 py-3.5 text-right tabular-nums text-success-400 font-semibold">
