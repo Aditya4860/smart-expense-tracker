@@ -124,7 +124,7 @@ async def security_headers_and_logging_middleware(request: Request, call_next):
     query_str = str(request.query_params)
     if query_str:
         # Mask sensitive query params
-        query_str = re.sub(r"(token|secret|password|key)=[^&]+", r"\1=[REDACTED]", query_str, flags=re.IGNORECASE)
+        query_str = re.sub(r"(token|secret|password|key|code|state)=[^&]+", r"\1=[REDACTED]", query_str, flags=re.IGNORECASE)
         log_url = f"{raw_path}?{query_str}"
     else:
         log_url = raw_path
@@ -148,8 +148,15 @@ async def security_headers_and_logging_middleware(request: Request, call_next):
             
         response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
 
-        # Request performance logging
-        if process_time > 500:
+        # Request performance logging. Health checks are polled every few seconds
+        # by the hosting platform and include a DB round-trip, so they would
+        # otherwise flood the logs; log them at debug level only.
+        if raw_path == "/health":
+            logger.debug(
+                f"METHOD={request.method} PATH={log_url} "
+                f"STATUS={response.status_code} TIME={process_time:.2f}ms"
+            )
+        elif process_time > 500:
             logger.warning(
                 f"SLOW REQUEST: METHOD={request.method} PATH={log_url} "
                 f"STATUS={response.status_code} TIME={process_time:.2f}ms"
