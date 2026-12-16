@@ -84,6 +84,7 @@ function CustomLegend({ payload }) {
 const IncomeCategoryPieChart = memo(function IncomeCategoryPieChart() {
   const { income } = useIncome();
   const { getCategoryMeta } = useCategory();
+  const [activeIndex, setActiveIndex] = useState(0);
 
   // Compute category totals from full income array
   const catMap   = {};
@@ -117,8 +118,6 @@ const IncomeCategoryPieChart = memo(function IncomeCategoryPieChart() {
       </Card>
     );
   }
-
-  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
     <Card padding="lg">

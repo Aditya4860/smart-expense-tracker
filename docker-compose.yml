@@ -50,6 +50,15 @@ services:
       LOG_LEVEL:                    ${LOG_LEVEL:-DEBUG}
       RATE_LIMIT_ENABLED:           ${RATE_LIMIT_ENABLED:-true}
       SENTRY_DSN:                   ${SENTRY_DSN:-}
+      # The frontend container serves the SPA on port 80 and proxies /api to us.
+      FRONTEND_URL:                 ${FRONTEND_URL:-http://localhost}
+      BACKEND_URL:                  ${BACKEND_URL:-http://localhost}
+      GOOGLE_CLIENT_ID:             ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET:         ${GOOGLE_CLIENT_SECRET:-}
+      AI_PROVIDER:                  ${AI_PROVIDER:-mock}
+      AI_API_KEY:                   ${AI_API_KEY:-}
+      GEMINI_API_KEY:               ${GEMINI_API_KEY:-}
+      AI_MODEL:                     ${AI_MODEL:-}
     volumes:
       - ./backend:/app
     ports:

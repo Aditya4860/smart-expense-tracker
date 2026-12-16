@@ -6,7 +6,7 @@ export const AUTH_STORAGE_KEYS = {
   USER: 'set_auth_user',
 };
 
-const API_BASE_URL = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_URL)
+export const API_BASE_URL = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_URL)
   ? import.meta.env.VITE_API_URL
   : 'http://localhost:8000/api/v1';
 
@@ -95,7 +95,7 @@ apiClient.interceptors.response.use(
       }
     } else if (!error.response) {
       if (error.code === 'ERR_NETWORK' || error.message === 'Network Error') {
-        error.message = 'Unable to connect to the backend server. Please verify the backend service is running on http://localhost:8000.';
+        error.message = 'Unable to reach the server. Please check your connection and try again.';
       }
     }
 

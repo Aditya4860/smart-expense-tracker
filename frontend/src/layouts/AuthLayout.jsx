@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ZenithLogo } from '../pages/Landing';
 import heroBg from '../assets/hero-bg-2.jpg';
+import { API_BASE_URL } from '../services/api/apiClient';
 
 /**
  * AuthLayout — premium split-panel layout shared by Login and Register.
@@ -15,8 +16,7 @@ import heroBg from '../assets/hero-bg-2.jpg';
  */
 export default function AuthLayout({ title, subtitle, footer, googleLabel, children }) {
   function handleGoogleAuth() {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
-    window.location.href = `${apiUrl}/oauth/google/login?t=${new Date().getTime()}`;
+    window.location.href = `${API_BASE_URL}/oauth/google/login?t=${new Date().getTime()}`;
   }
 
   return (

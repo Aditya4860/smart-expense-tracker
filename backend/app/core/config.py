@@ -28,7 +28,22 @@ class Settings(BaseSettings):
     # ── Google OAuth ───────────────────────────────────────────────────────────
     GOOGLE_CLIENT_ID: Optional[str] = None
     GOOGLE_CLIENT_SECRET: Optional[str] = None
-    FRONTEND_URL: str = "http://localhost:3001"
+    # Public URL of the SPA (where users land after OAuth).
+    FRONTEND_URL: str = "http://localhost:3000"
+    # Public URL where this API is reachable by browsers (scheme + host, no path).
+    # Used to build the Google OAuth redirect URI, which must match the one
+    # registered in Google Cloud Console exactly. Behind the bundled Nginx proxy
+    # this is the same origin as FRONTEND_URL.
+    BACKEND_URL: str = "http://localhost:8000"
+
+    @field_validator("FRONTEND_URL", "BACKEND_URL")
+    @classmethod
+    def strip_trailing_slash(cls, v: str) -> str:
+        return v.rstrip("/")
+
+    @property
+    def GOOGLE_REDIRECT_URI(self) -> str:
+        return f"{self.BACKEND_URL}{self.API_V1_STR}/oauth/google/callback"
 
     # ── CORS ───────────────────────────────────────────────────────────────────
     BACKEND_CORS_ORIGINS: List[AnyHttpUrl] = []
@@ -90,6 +105,15 @@ class Settings(BaseSettings):
             if not self.DATABASE_URL:
                 raise ValueError(
                     "FATAL: DATABASE_URL must be set in production environment."
+                )
+            if self.GOOGLE_CLIENT_ID and (
+                "localhost" in self.FRONTEND_URL or "localhost" in self.BACKEND_URL
+            ):
+                import warnings
+                warnings.warn(
+                    "Google OAuth is enabled but FRONTEND_URL/BACKEND_URL point to localhost. "
+                    "Set them to your public domain or Google sign-in will fail.",
+                    UserWarning,
                 )
             if not self.BACKEND_CORS_ORIGINS:
                 import warnings

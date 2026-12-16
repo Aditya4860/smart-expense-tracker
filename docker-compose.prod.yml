@@ -27,6 +27,17 @@ services:
       LOG_LEVEL:                    ${LOG_LEVEL:-INFO}
       RATE_LIMIT_ENABLED:           "true"
       SENTRY_DSN:                   ${SENTRY_DSN:-}
+      # Public URLs, e.g. https://zenith.example.com. With the bundled Nginx
+      # proxy the API shares the frontend's origin, so BACKEND_URL defaults to it.
+      # Google Console redirect URI must be: ${BACKEND_URL}/api/v1/oauth/google/callback
+      FRONTEND_URL:                 ${FRONTEND_URL:?FRONTEND_URL must be set (e.g. https://your-domain.com)}
+      BACKEND_URL:                  ${BACKEND_URL:-${FRONTEND_URL}}
+      GOOGLE_CLIENT_ID:             ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET:         ${GOOGLE_CLIENT_SECRET:-}
+      AI_PROVIDER:                  ${AI_PROVIDER:-mock}
+      AI_API_KEY:                   ${AI_API_KEY:-}
+      GEMINI_API_KEY:               ${GEMINI_API_KEY:-}
+      AI_MODEL:                     ${AI_MODEL:-}
       GUNICORN_WORKERS:             ${GUNICORN_WORKERS:-3}
       GUNICORN_BIND:                "0.0.0.0:8000"
     # Remove source code volume mount in production

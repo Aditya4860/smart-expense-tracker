@@ -85,6 +85,7 @@ function ChartLegend({ payload }) {
 const ExpenseCategoryPieChart = memo(function ExpenseCategoryPieChart() {
   const { analytics } = useAnalytics();
   const { getCategoryMeta } = useCategory();
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const data = analytics.categoryTotals.map((item, idx) => {
     const meta = getCategoryMeta(item.category, 'EXPENSE');
@@ -108,8 +109,6 @@ const ExpenseCategoryPieChart = memo(function ExpenseCategoryPieChart() {
       </Card>
     );
   }
-
-  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
     <Card padding="lg">

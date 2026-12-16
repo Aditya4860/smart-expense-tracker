@@ -9,8 +9,14 @@ from fastapi.responses import JSONResponse, Response
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
-from sqlalchemy.exc import SQLAlchemyError, IntegrityError
+from sqlalchemy.exc import (
+    SQLAlchemyError,
+    IntegrityError,
+    OperationalError as SAOperationalError,
+    InterfaceError as SAInterfaceError,
+)
 from sqlalchemy import text
+import asyncpg
 
 from app.core.config import settings
 from app.core.logging_config import configure_logging
@@ -271,6 +277,44 @@ async def db_general_exception_handler(request: Request, exc: SQLAlchemyError):
     )
 
 
+def _cors_headers_for(request: Request) -> dict:
+    """
+    CORS headers for responses produced outside CORSMiddleware.
+
+    Starlette runs the catch-all `Exception` handler in ServerErrorMiddleware,
+    which sits *outside* CORSMiddleware. Without these headers the browser
+    blocks the 500 body and axios reports a misleading "Network Error".
+    """
+    origin = request.headers.get("origin")
+    if origin and origin.rstrip("/") in allowed_origins:
+        return {
+            "Access-Control-Allow-Origin": origin,
+            "Access-Control-Allow-Credentials": "true",
+            "Vary": "Origin",
+        }
+    return {}
+
+
+@app.exception_handler(asyncpg.PostgresError)
+@app.exception_handler(asyncpg.InterfaceError)
+@app.exception_handler(SAOperationalError)
+@app.exception_handler(SAInterfaceError)
+@app.exception_handler(ConnectionError)
+async def db_unavailable_exception_handler(request: Request, exc: Exception):
+    # Raw asyncpg connection errors (e.g. paused Supabase project, wrong
+    # credentials, unreachable host) are not wrapped by SQLAlchemy.
+    logger.error(f"Database unavailable on {request.url.path}: {type(exc).__name__}: {exc}")
+    return JSONResponse(
+        status_code=503,
+        content={
+            "success": False,
+            "message": "The database is currently unavailable. Please try again later.",
+            "errors": [],
+        },
+        headers={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Retry-After": "30"},
+    )
+
+
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     logger.error(f"Unhandled Exception on {request.url.path}:")
@@ -279,7 +323,11 @@ async def global_exception_handler(request: Request, exc: Exception):
     return JSONResponse(
         status_code=500,
         content={"success": False, "message": "An unexpected error occurred. Please try again later.", "errors": []},
-        headers={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY"}
+        headers={
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            **_cors_headers_for(request),
+        },
     )
 
 

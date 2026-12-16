@@ -2,6 +2,7 @@ import secrets
 import hashlib
 import hmac
 import time
+from urllib.parse import urlencode
 import httpx
 
 from fastapi import APIRouter, Depends, Request, status, HTTPException
@@ -13,6 +14,7 @@ from app.core.config import settings
 from app.services.oauth_service import OAuthService
 from app.schemas.oauth_schema import OAuthExchangeRequest
 from app.schemas.auth import Token
+from app.core.logging import logger
 
 router = APIRouter()
 
@@ -63,6 +65,18 @@ def _verify_state_cookie(cookie_val: str, query_state: str) -> bool:
         return False
 
 
+def _frontend_error_redirect(message: str) -> RedirectResponse:
+    """
+    The callback is a top-level browser navigation, so a JSON error would leave
+    the user on a raw backend page. Send them back to the SPA's callback route,
+    which renders `?error=` nicely.
+    """
+    url = f"{settings.FRONTEND_URL}/oauth/callback?{urlencode({'error': message})}"
+    response = RedirectResponse(url=url)
+    response.delete_cookie(STATE_COOKIE)
+    return response
+
+
 @router.get("/google/login")
 async def google_login(request: Request):
     """Initiates the Google OAuth flow using a signed state cookie (no server session required)."""
@@ -73,7 +87,7 @@ async def google_login(request: Request):
         )
 
     raw_state, cookie_val = _make_signed_state()
-    redirect_uri = f"http://localhost:8000{settings.API_V1_STR}/oauth/google/callback"
+    redirect_uri = settings.GOOGLE_REDIRECT_URI
 
     params = {
         "client_id": settings.GOOGLE_CLIENT_ID,
@@ -83,7 +97,7 @@ async def google_login(request: Request):
         "state": raw_state,
         "access_type": "online",
     }
-    auth_url = GOOGLE_AUTH_URL + "?" + "&".join(f"{k}={v}" for k, v in params.items())
+    auth_url = f"{GOOGLE_AUTH_URL}?{urlencode(params)}"
 
     response = RedirectResponse(url=auth_url)
     response.set_cookie(
@@ -92,7 +106,7 @@ async def google_login(request: Request):
         max_age=STATE_MAX_AGE,
         httponly=True,
         samesite="lax",
-        secure=False,   # localhost is http
+        secure=settings.BACKEND_URL.startswith("https://"),
     )
     return response
 
@@ -100,6 +114,19 @@ async def google_login(request: Request):
 @router.get("/google/callback")
 async def google_callback(request: Request, db: AsyncSession = Depends(get_db_session)):
     """Handles Google's callback: validates state, exchanges code, creates/fetches user, issues one-time code."""
+    try:
+        return await _handle_google_callback(request, db)
+    except HTTPException as exc:
+        logger.warning(f"Google OAuth callback failed ({exc.status_code}): {exc.detail}")
+        return _frontend_error_redirect(str(exc.detail))
+    except Exception as exc:
+        logger.error(f"Google OAuth callback error: {type(exc).__name__}: {exc}", exc_info=True)
+        return _frontend_error_redirect(
+            "We couldn't complete Google sign-in because the server is temporarily unavailable. Please try again later."
+        )
+
+
+async def _handle_google_callback(request: Request, db: AsyncSession) -> RedirectResponse:
     # ── 1. State validation ───────────────────────────────────────────────────
     cookie_val = request.cookies.get(STATE_COOKIE)
     query_state = request.query_params.get("state", "")
@@ -113,40 +140,52 @@ async def google_callback(request: Request, db: AsyncSession = Depends(get_db_se
         raise HTTPException(status_code=400, detail=f"Google OAuth error: {error}")
 
     # ── 2. Exchange code for tokens ───────────────────────────────────────────
-    redirect_uri = f"http://localhost:8000{settings.API_V1_STR}/oauth/google/callback"
-    async with httpx.AsyncClient() as client:
-        token_resp = await client.post(
-            GOOGLE_TOKEN_URL,
-            data={
-                "code": query_code,
-                "client_id": settings.GOOGLE_CLIENT_ID,
-                "client_secret": settings.GOOGLE_CLIENT_SECRET,
-                "redirect_uri": redirect_uri,
-                "grant_type": "authorization_code",
-            },
-        )
+    redirect_uri = settings.GOOGLE_REDIRECT_URI
+    try:
+        async with httpx.AsyncClient() as client:
+            token_resp = await client.post(
+                GOOGLE_TOKEN_URL,
+                data={
+                    "code": query_code,
+                    "client_id": settings.GOOGLE_CLIENT_ID,
+                    "client_secret": settings.GOOGLE_CLIENT_SECRET,
+                    "redirect_uri": redirect_uri,
+                    "grant_type": "authorization_code",
+                },
+            )
+    except httpx.HTTPError:
+        raise HTTPException(status_code=502, detail="Failed to communicate with Google OAuth service.")
+
     if token_resp.status_code != 200:
         raise HTTPException(status_code=400, detail="Failed to exchange code with Google.")
 
     token_data = token_resp.json()
     access_token = token_data.get("access_token")
+    if not access_token:
+        raise HTTPException(status_code=400, detail="Google did not return an access token.")
 
     # ── 3. Fetch user info ────────────────────────────────────────────────────
-    async with httpx.AsyncClient() as client:
-        userinfo_resp = await client.get(
-            GOOGLE_USERINFO_URL,
-            headers={"Authorization": f"Bearer {access_token}"},
-        )
+    try:
+        async with httpx.AsyncClient() as client:
+            userinfo_resp = await client.get(
+                GOOGLE_USERINFO_URL,
+                headers={"Authorization": f"Bearer {access_token}"},
+            )
+    except httpx.HTTPError:
+        raise HTTPException(status_code=502, detail="Failed to fetch user info from Google.")
+
     if userinfo_resp.status_code != 200:
         raise HTTPException(status_code=400, detail="Failed to fetch user info from Google.")
 
     user_info = userinfo_resp.json()
     google_id = user_info.get("sub")
     email = user_info.get("email")
-    name = user_info.get("name", email.split("@")[0] if email else "User")
 
-    if not email:
-        raise HTTPException(status_code=400, detail="Google account has no email associated.")
+    if not google_id or not email:
+        raise HTTPException(status_code=400, detail="Google account did not provide required email or ID.")
+
+    raw_name = user_info.get("name")
+    name = raw_name.strip() if isinstance(raw_name, str) and raw_name.strip() else email.split("@")[0]
 
     # ── 4. Get/create user and generate one-time code ─────────────────────────
     oauth_service = OAuthService(db)

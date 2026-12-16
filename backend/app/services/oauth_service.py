@@ -1,20 +1,20 @@
 import hashlib
 import secrets
 from datetime import datetime, timedelta, timezone
+from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from app.models.user import User
 from app.models.oauth_code import OAuthCode
-from app.core.exceptions import UnauthorizedException, BadRequestException
+from app.core.exceptions import UnauthorizedException
 from app.services.auth_service import AuthService
-from app.core.config import settings
 
 class OAuthService:
     def __init__(self, db: AsyncSession):
         self.db = db
         self.auth_service = AuthService(db)
 
-    async def get_or_create_google_user(self, google_id: str, email: str, name: str) -> User:
+    async def get_or_create_google_user(self, google_id: str, email: str, name: Optional[str]) -> User:
         clean_email = email.lower().strip()
         
         # 1. Check if user exists by google_id
@@ -37,18 +37,13 @@ class OAuthService:
             await self.db.refresh(user)
             return user
             
-        # 3. Create new user
-        from app.schemas.user import UserCreate
-        # Create with a dummy password since they will login with Google
-        user_in = UserCreate(email=clean_email, password=secrets.token_urlsafe(32), full_name=name)
-        user = await self.auth_service.register_user(user_in)
-        
-        # Update provider fields which register_user doesn't set by default
-        user.auth_provider = "google"
-        user.provider_id = google_id
-        await self.db.commit()
-        await self.db.refresh(user)
-        return user
+        # 3. Create new OAuth user directly without dummy password validation
+        return await self.auth_service.register_oauth_user(
+            email=clean_email,
+            full_name=name,
+            auth_provider="google",
+            provider_id=google_id,
+        )
 
     async def generate_one_time_code(self, user_id: str) -> str:
         # Generate 64-char crypto random string

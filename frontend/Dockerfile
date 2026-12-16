@@ -12,6 +12,12 @@ RUN npm ci --prefer-offline
 
 # Copy source and build
 COPY . .
+
+# API base URL baked into the bundle. Default "/api/v1" works with the bundled
+# Nginx reverse proxy; override when the API lives on another origin:
+#   docker build --build-arg VITE_API_URL=https://api.example.com/api/v1 .
+ARG VITE_API_URL=/api/v1
+ENV VITE_API_URL=${VITE_API_URL}
 RUN npm run build:prod
 
 

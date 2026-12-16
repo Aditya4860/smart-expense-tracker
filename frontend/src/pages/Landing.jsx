@@ -2,6 +2,7 @@ import { Navigate, Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import useAuth from '../hooks/useAuth';
 import heroBg from '../assets/hero-bg-2.jpg';
+import { API_BASE_URL } from '../services/api/apiClient';
 
 /* ── Scroll-triggered reveal hook ─────────────────────────── */
 function useReveal(threshold = 0.12) {
@@ -109,8 +110,7 @@ export default function Landing() {
     e.preventDefault();
     setEnquiryStatus('loading');
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-      const res = await fetch(`${apiUrl}/api/v1/enquiries/`, {
+      const res = await fetch(`${API_BASE_URL}/enquiries/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(enquiryForm),

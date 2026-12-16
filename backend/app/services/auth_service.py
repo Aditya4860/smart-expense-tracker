@@ -1,3 +1,4 @@
+from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from app.models.user import User
@@ -15,6 +16,32 @@ class AuthService:
         result = await self.db.execute(select(User).where(User.email == clean_email))
         return result.scalars().first()
 
+    async def _create_user_with_default_categories(self, db_user: User) -> User:
+        """Persist a new user and seed their default income/expense categories."""
+        from app.models.category import Category
+        from app.constants.default_categories import DEFAULT_CATEGORIES
+
+        try:
+            self.db.add(db_user)
+            await self.db.commit()
+            await self.db.refresh(db_user)
+
+            for cat in DEFAULT_CATEGORIES:
+                db_cat = Category(
+                    user_id=db_user.id,
+                    name=cat["name"],
+                    type=cat["type"],
+                    icon=cat["icon"],
+                    color=cat["color"]
+                )
+                self.db.add(db_cat)
+
+            await self.db.commit()
+            return db_user
+        except Exception as e:
+            await self.db.rollback()
+            raise e
+
     async def register_user(self, user_in: UserCreate) -> User:
         clean_email = user_in.email.lower().strip()
         user = await self.get_user_by_email(clean_email)
@@ -28,30 +55,34 @@ class AuthService:
             full_name=user_in.full_name,
             currency_preference=user_in.currency_preference or "USD"
         )
-        try:
-            self.db.add(db_user)
-            await self.db.commit()
-            await self.db.refresh(db_user)
+        return await self._create_user_with_default_categories(db_user)
 
-            # Seed default categories
-            from app.models.category import Category
-            from app.constants.default_categories import DEFAULT_CATEGORIES
-            
-            for cat in DEFAULT_CATEGORIES:
-                db_cat = Category(
-                    user_id=db_user.id,
-                    name=cat["name"],
-                    type=cat["type"],
-                    icon=cat["icon"],
-                    color=cat["color"]
-                )
-                self.db.add(db_cat)
-                
-            await self.db.commit()
-            return db_user
-        except Exception as e:
-            await self.db.rollback()
-            raise e
+    async def register_oauth_user(
+        self,
+        email: str,
+        full_name: Optional[str],
+        auth_provider: str,
+        provider_id: str,
+        currency_preference: str = "USD",
+    ) -> User:
+        """Register a new OAuth user without password validation and seed default categories."""
+        clean_email = email.lower().strip()
+        user = await self.get_user_by_email(clean_email)
+        if user:
+            raise BadRequestException(detail="Email already registered")
+
+        sanitized_name = sanitize_string(full_name) if isinstance(full_name, str) else ""
+        resolved_name = (sanitized_name or clean_email.split("@")[0] or "User")[:255]
+
+        db_user = User(
+            email=clean_email,
+            hashed_password=None,
+            full_name=resolved_name,
+            currency_preference=currency_preference or "USD",
+            auth_provider=auth_provider,
+            provider_id=provider_id,
+        )
+        return await self._create_user_with_default_categories(db_user)
 
     async def authenticate_user(self, email: str, password: str) -> User:
         clean_email = email.lower().strip()
