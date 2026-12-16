@@ -1,0 +1,57 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Render Blueprint — Zenith backend API (FastAPI, Docker)
+#
+# Render dashboard → New → Blueprint → pick this repo. Values marked
+# `sync: false` are asked for once during setup and never stored in git.
+# Frontend is deployed separately on Vercel (see docs/DEPLOY_RENDER_VERCEL.md).
+# ─────────────────────────────────────────────────────────────────────────────
+services:
+  - type: web
+    name: zenith-api
+    runtime: docker
+    plan: free                 # upgrade to "starter" to stop the 15-min idle sleep
+    region: singapore          # closest Render region to Supabase ap-south-1 (Mumbai)
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: commit  # redeploy on every push to the connected branch
+    envVars:
+      # ── Runtime ─────────────────────────────────────────────────────────────
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: RUN_MIGRATIONS      # apply `alembic upgrade head` on each start
+        value: "true"
+      - key: GUNICORN_WORKERS    # free instance = 512 MB; don't size from host CPUs
+        value: "2"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+
+      # ── Secrets ─────────────────────────────────────────────────────────────
+      - key: SECRET_KEY
+        generateValue: true      # Render generates a strong random value
+      - key: DATABASE_URL        # Supabase transaction pooler, postgresql+asyncpg://…:6543/postgres
+        sync: false
+      - key: ALEMBIC_DATABASE_URL  # same URL with postgresql+psycopg:// driver
+        sync: false
+
+      # ── Public URLs (no trailing slash) ─────────────────────────────────────
+      - key: FRONTEND_URL        # e.g. https://zenith.vercel.app
+        sync: false
+      - key: BACKEND_URL         # e.g. https://zenith-api.onrender.com
+        sync: false
+      - key: BACKEND_CORS_ORIGINS  # usually the same as FRONTEND_URL
+        sync: false
+
+      # ── Google OAuth ────────────────────────────────────────────────────────
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+
+      # ── AI assistant ────────────────────────────────────────────────────────
+      - key: AI_PROVIDER         # mock | gemini | openai | anthropic
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false

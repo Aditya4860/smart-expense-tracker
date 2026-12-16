@@ -15,7 +15,8 @@ import multiprocessing
 import os
 
 # ── Binding ────────────────────────────────────────────────────────────────────
-bind = os.getenv("GUNICORN_BIND", "0.0.0.0:8000")
+# PaaS hosts (Render, Railway, Heroku…) inject the port to listen on via $PORT.
+bind = os.getenv("GUNICORN_BIND") or f"0.0.0.0:{os.getenv('PORT', '8000')}"
 
 # ── Workers ────────────────────────────────────────────────────────────────────
 # Use Uvicorn's async worker class for FastAPI / Starlette ASGI apps
@@ -24,7 +25,9 @@ worker_class = "uvicorn.workers.UvicornWorker"
 # Recommended formula: (2 × CPU) + 1, capped at 8 for container environments
 _cpu = multiprocessing.cpu_count()
 _default_workers = min((2 * _cpu) + 1, 8)
-workers = int(os.getenv("GUNICORN_WORKERS", _default_workers))
+# cpu_count() reports the *host* CPUs inside containers, which can oversubscribe
+# small instances (e.g. 512 MB) — set GUNICORN_WORKERS (or WEB_CONCURRENCY) explicitly.
+workers = int(os.getenv("GUNICORN_WORKERS") or os.getenv("WEB_CONCURRENCY") or _default_workers)
 
 # Max simultaneous connections per worker (Uvicorn manages this internally)
 worker_connections = 1000

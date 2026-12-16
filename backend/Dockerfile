@@ -49,10 +49,12 @@ USER appuser
 # Expose application port
 EXPOSE 8000
 
-# Default: run with Gunicorn + Uvicorn workers
+# Default: (optionally) run migrations, then Gunicorn + Uvicorn workers.
+# Set RUN_MIGRATIONS=true to apply `alembic upgrade head` on start.
 # Override CMD for development: uvicorn main:app --reload
-CMD ["gunicorn", "-c", "gunicorn.conf.py", "main:app"]
+CMD ["sh", "docker/start.sh"]
 
-# Health check – Docker will mark the container unhealthy if this fails
-HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
-    CMD curl -f http://localhost:8000/health || exit 1
+# Health check – Docker will mark the container unhealthy if this fails.
+# Honors $PORT, which PaaS hosts such as Render inject.
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD curl -f "http://localhost:${PORT:-8000}/health" || exit 1

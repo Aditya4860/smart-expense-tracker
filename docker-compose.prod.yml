@@ -16,9 +16,10 @@ services:
 
   backend:
     # Override dev command (uvicorn --reload) with Gunicorn production server
-    command: ["gunicorn", "-c", "gunicorn.conf.py", "main:app"]
+    command: ["sh", "docker/start.sh"]
     environment:
       ENVIRONMENT:                  production
+      RUN_MIGRATIONS:               ${RUN_MIGRATIONS:-true}
       DATABASE_URL:                 ${DATABASE_URL}
       SECRET_KEY:                   ${SECRET_KEY}
       ACCESS_TOKEN_EXPIRE_MINUTES:  ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}

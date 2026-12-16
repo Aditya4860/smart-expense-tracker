@@ -1,9 +1,10 @@
 from functools import lru_cache
 from pathlib import Path
-from typing import List, Literal, Optional
+import json
+from typing import Annotated, List, Literal, Optional
 
 from pydantic import AnyHttpUrl, PostgresDsn, field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent.parent
 ENV_FILE = BACKEND_DIR / ".env"
@@ -46,12 +47,19 @@ class Settings(BaseSettings):
         return f"{self.BACKEND_URL}{self.API_V1_STR}/oauth/google/callback"
 
     # ── CORS ───────────────────────────────────────────────────────────────────
-    BACKEND_CORS_ORIGINS: List[AnyHttpUrl] = []
+    # NoDecode: without it pydantic-settings JSON-decodes list fields read from
+    # the environment *before* our validator runs, so a plain value such as
+    # "https://app.example.com" or "https://a.com,https://b.com" crashed startup.
+    BACKEND_CORS_ORIGINS: Annotated[List[AnyHttpUrl], NoDecode] = []
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod
     def assemble_cors_origins(cls, v):
-        if isinstance(v, str) and not v.startswith("["):
+        """Accept a JSON list, a comma-separated string, or a single URL."""
+        if isinstance(v, str):
+            v = v.strip()
+            if v.startswith("["):
+                return json.loads(v)
             return [i.strip() for i in v.split(",") if i.strip()]
         return v
 

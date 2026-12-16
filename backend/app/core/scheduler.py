@@ -1,4 +1,6 @@
-from typing import Dict, Any, List
+import os
+import tempfile
+from typing import Dict, Any, List, Optional, IO
 from datetime import datetime, timezone
 import apscheduler
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -12,6 +14,37 @@ from app.jobs.hourly_runner import run_hourly_master_job
 # Global scheduler instance
 scheduler: AsyncIOScheduler = None
 _is_running: bool = False
+_is_standby: bool = False
+
+# ── Single-leader lock ────────────────────────────────────────────────────────
+# Gunicorn runs several worker processes, and each one executes the app's
+# lifespan. Without coordination every worker would start its own scheduler and
+# the hourly job (recurring transactions, reminders, notifications) would run
+# once *per worker*, creating duplicates. An exclusive, non-blocking file lock
+# elects exactly one worker per host. The OS releases the lock when that process
+# exits, so a recycled worker's replacement takes over.
+_LEADER_LOCK_PATH = os.getenv(
+    "SCHEDULER_LOCK_FILE", os.path.join(tempfile.gettempdir(), "expense-tracker-scheduler.lock")
+)
+_leader_lock_handle: Optional[IO] = None
+
+
+def _acquire_leader_lock() -> bool:
+    global _leader_lock_handle
+    if _leader_lock_handle is not None:
+        return True  # this process already leads
+    try:
+        import fcntl  # POSIX only
+    except ImportError:
+        return True  # Windows dev server: single process, no coordination needed
+    handle = open(_LEADER_LOCK_PATH, "a+")
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        handle.close()
+        return False
+    _leader_lock_handle = handle  # keep open for the life of the process
+    return True
 
 # In-memory execution stats tracker
 _job_stats: Dict[str, Dict[str, Any]] = {
@@ -76,7 +109,17 @@ def start_scheduler():
     """
     Starts the AsyncIOScheduler if it is not already running.
     """
-    global scheduler, _is_running
+    global scheduler, _is_running, _is_standby
+    if os.getenv("SCHEDULER_ENABLED", "true").lower() in ("0", "false", "no"):
+        _is_standby = True
+        logger.info("[Scheduler] Disabled via SCHEDULER_ENABLED=false.")
+        return
+    if not _acquire_leader_lock():
+        _is_standby = True
+        logger.info(f"[Scheduler] Standby in worker pid={os.getpid()} (another worker runs the jobs).")
+        return
+    _is_standby = False
+
     if scheduler is None or not _is_running:
         scheduler = _create_scheduler_instance()
     
@@ -132,7 +175,7 @@ def get_scheduler_status() -> Dict[str, Any]:
             })
 
     return {
-        "status": "running" if is_running else "stopped",
+        "status": "running" if is_running else ("standby" if _is_standby else "stopped"),
         "engine": f"APScheduler {apscheduler.__version__}",
         "total_jobs": len(jobs_info),
         "jobs": jobs_info,

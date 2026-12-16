@@ -8,7 +8,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
-from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy.exc import (
     SQLAlchemyError,
     IntegrityError,
@@ -114,7 +113,6 @@ app.add_middleware(
     expose_headers=["Content-Length", "Retry-After"],
 )
 
-app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
 
 # Security Headers & Request Sanitization Middleware
 @app.middleware("http")
@@ -349,7 +347,7 @@ async def health_check():
         logger.error(f"Health check DB failure: {exc}")
 
     scheduler_info = get_scheduler_status()
-    scheduler_ok = scheduler_info.get("status") == "running"
+    scheduler_ok = scheduler_info.get("status") in ("running", "standby")
 
     overall = "healthy" if (db_status == "ok" and scheduler_ok) else "degraded"
     status_code = 200 if db_status == "ok" else 503
